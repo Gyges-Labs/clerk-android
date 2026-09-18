@@ -3,12 +3,12 @@ package com.clerk.ui.signin.backupcode
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clerk.api.Clerk
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signin.SignIn
 import com.clerk.api.signin.attemptSecondFactor
 import com.clerk.ui.auth.AuthenticationViewState
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -28,7 +28,7 @@ internal class BackupCodeViewModel : ViewModel() {
       inProgressSignIn
         .attemptSecondFactor(SignIn.AttemptSecondFactorParams.BackupCode(backupCode))
         .onSuccess { _state.value = AuthenticationViewState.Success.SignIn(it) }
-        .onFailure { _state.value = AuthenticationViewState.Error(it.errorMessage) }
+        .onFailure { _state.value = it.toAuthError() }
     }
   }
 

@@ -50,7 +50,7 @@ internal class SignInFactorCodeViewModel(
         when (factor.strategy) {
           StrategyKeys.EMAIL_CODE -> {
             prepareHandler.prepareForEmailCode(inProgressSignIn, factor, isSecondFactor) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
           }
           StrategyKeys.PHONE_CODE ->
@@ -59,17 +59,17 @@ internal class SignInFactorCodeViewModel(
               factor = factor,
               isSecondFactor = isSecondFactor,
             ) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
 
           StrategyKeys.RESET_PASSWORD_PHONE_CODE ->
             prepareHandler.prepareForResetPasswordWithPhone(inProgressSignIn, factor) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
 
           StrategyKeys.RESET_PASSWORD_EMAIL_CODE ->
             prepareHandler.prepareForResetWithEmailCode(inProgressSignIn, factor) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
         }
       }
@@ -91,9 +91,9 @@ internal class SignInFactorCodeViewModel(
         _verificationUiState.value = VerificationUiState.Verified
         _state.value = AuthenticationViewState.Success.SignIn(signIn)
       }
-      val onErrorCallback = { message: String? ->
-        _verificationUiState.value = VerificationUiState.Error(message)
-        _state.value = AuthenticationViewState.Error(message)
+      val onErrorCallback = { error: AuthenticationViewState.Error ->
+        _verificationUiState.value = VerificationUiState.Error(error.message)
+        _state.value = error
       }
 
       viewModelScope.launch(workDispatcher) {

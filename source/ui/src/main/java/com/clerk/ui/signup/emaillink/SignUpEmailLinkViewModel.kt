@@ -4,12 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clerk.api.Clerk
 import com.clerk.api.auth.AuthEvent
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signup.SignUp
 import com.clerk.api.signup.prepareVerification
 import com.clerk.ui.auth.AuthenticationViewState
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,7 +62,7 @@ internal class SignUpEmailLinkViewModel(
       signUp
         .prepareVerification(SignUp.PrepareVerificationParams.Strategy.EmailLink())
         .onSuccess { _state.value = AuthenticationViewState.Idle }
-        .onFailure { failure -> _state.value = AuthenticationViewState.Error(failure.errorMessage) }
+        .onFailure { failure -> _state.value = failure.toAuthError() }
     }
   }
 

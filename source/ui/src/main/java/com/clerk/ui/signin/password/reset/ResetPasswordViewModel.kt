@@ -13,6 +13,7 @@ import com.clerk.api.user.updatePassword
 import com.clerk.ui.auth.AuthenticationViewState
 import com.clerk.ui.auth.guardSignIn
 import com.clerk.ui.core.common.guardUser
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,7 +39,7 @@ internal class ResetPasswordViewModel : ViewModel() {
           .onFailure {
             ClerkLog.e("ResetPasswordViewModel, ${it.errorMessage}")
             withContext(Dispatchers.Main) {
-              _state.value = AuthenticationViewState.Error(it.errorMessage)
+              _state.value = it.toAuthError()
             }
           }
       }
@@ -62,7 +63,7 @@ internal class ResetPasswordViewModel : ViewModel() {
           .onFailure {
             ClerkLog.e("ResetPasswordViewModel, ${it.errorMessage}")
             withContext(Dispatchers.Main) {
-              _state.value = AuthenticationViewState.Error(it.errorMessage)
+              _state.value = it.toAuthError()
             }
           }
       }
@@ -82,7 +83,7 @@ internal class ResetPasswordViewModel : ViewModel() {
       .onFailure {
         ClerkLog.e("ResetPasswordViewModel, ${it.errorMessage}")
         withContext(Dispatchers.Main) {
-          _state.value = AuthenticationViewState.Error(it.errorMessage)
+          _state.value = it.toAuthError()
         }
       }
   }

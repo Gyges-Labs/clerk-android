@@ -3,7 +3,9 @@ package com.clerk.ui.signin.password.forgot
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clerk.api.Clerk
+import com.clerk.api.network.model.error.ClerkErrorResponse
 import com.clerk.api.network.model.factor.Factor
+import com.clerk.api.network.serialization.ClerkResult
 import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
@@ -12,6 +14,8 @@ import com.clerk.api.signin.SignIn
 import com.clerk.api.sso.OAuthProvider
 import com.clerk.api.sso.ResultType
 import com.clerk.ui.auth.isSSOCancellation
+import com.clerk.ui.core.error.clerkErrorCode
+import com.clerk.ui.core.error.clerkErrorParamName
 import com.clerk.ui.signin.authenticateWithRedirect
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -54,7 +58,7 @@ internal class ForgotPasswordViewModel(
               if (it.isSSOCancellation) {
                 ResetPasswordViewState.Idle
               } else {
-                ResetPasswordViewState.Error(it.errorMessage)
+                it.toResetPasswordError()
               }
           }
         }
@@ -78,6 +82,10 @@ internal class ForgotPasswordViewModel(
   }
 }
 
+/** Keeps the API's error code alongside its message so the view can localize the code. */
+private fun ClerkResult.Failure<ClerkErrorResponse>.toResetPasswordError() =
+  ResetPasswordViewState.Error(errorMessage, clerkErrorCode, clerkErrorParamName)
+
 /**
  * Represents the various states of an authentication process.
  *
@@ -97,7 +105,11 @@ internal sealed interface ResetPasswordViewState {
     data class SignUp(val signUp: com.clerk.api.signup.SignUp) : Success
   }
 
-  data class Error(val message: String?) : ResetPasswordViewState
+  data class Error(
+    val message: String? = null,
+    val code: String? = null,
+    val paramName: String? = null,
+  ) : ResetPasswordViewState
 
   data class ResetFactor(val factor: Factor) : ResetPasswordViewState
 }

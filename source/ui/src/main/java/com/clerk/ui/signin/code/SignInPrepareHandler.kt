@@ -2,20 +2,24 @@ package com.clerk.ui.signin.code
 
 import com.clerk.api.log.ClerkLog
 import com.clerk.api.network.model.factor.Factor
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signin.SignIn
 import com.clerk.api.signin.prepareFirstFactor
 import com.clerk.api.signin.prepareSecondFactor
+import com.clerk.ui.auth.AuthenticationViewState
 import com.clerk.ui.core.common.StrategyKeys
+import com.clerk.ui.core.error.toAuthError
+
+/** The SDK notices the strategy vanished before it calls the API, so there is no code. */
+private const val UNAVAILABLE_METHOD_MESSAGE = "Selected sign-in method is no longer available."
 
 internal class SignInPrepareHandler {
 
   internal suspend fun prepareForResetWithEmailCode(
     inProgressSignIn: SignIn,
     factor: Factor,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val emailAddressId = factor.emailAddressId
     if (emailAddressId == null) {
@@ -29,14 +33,14 @@ internal class SignInPrepareHandler {
       )
       .onFailure {
         ClerkLog.e("Error preparing for reset password with email code: $it")
-        onError(it.errorMessage)
+        onError(it.toAuthError())
       }
   }
 
   internal suspend fun prepareForResetPasswordWithPhone(
     inProgressSignIn: SignIn,
     factor: Factor,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val phoneNumberId = factor.phoneNumberId
     if (phoneNumberId == null) {
@@ -49,7 +53,7 @@ internal class SignInPrepareHandler {
         SignIn.PrepareFirstFactorParams.ResetPasswordPhoneCode(phoneNumberId = phoneNumberId)
       )
       .onFailure {
-        onError(it.errorMessage)
+        onError(it.toAuthError())
         ClerkLog.e("Error preparing for reset password with phone code: $it")
       }
   }
@@ -58,7 +62,7 @@ internal class SignInPrepareHandler {
     inProgressSignIn: SignIn,
     factor: Factor,
     isSecondFactor: Boolean,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val phoneNumberId = factor.phoneNumberId
     if (phoneNumberId == null) {
@@ -77,7 +81,7 @@ internal class SignInPrepareHandler {
     inProgressSignIn: SignIn,
     factor: Factor,
     isSecondFactor: Boolean,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val emailAddressId = factor.emailAddressId
     if (emailAddressId == null) {
@@ -95,7 +99,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareSecondFactorPhoneCode(
     inProgressSignIn: SignIn,
     phoneNumberId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -104,13 +108,13 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for phone code: strategy no longer supported for second factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error(UNAVAILABLE_METHOD_MESSAGE))
     } else {
       inProgressSignIn
         .prepareSecondFactor(phoneNumberId)
         .onSuccess { ClerkLog.v("Successfully prepared second factor for phone code") }
         .onFailure {
-          onError(it.errorMessage)
+          onError(it.toAuthError())
           ClerkLog.e("Error preparing second factor for phone code: $it")
         }
     }
@@ -119,7 +123,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareFirstFactorPhoneCode(
     inProgressSignIn: SignIn,
     phoneNumberId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -128,14 +132,14 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for phone code: strategy no longer supported for first factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error(UNAVAILABLE_METHOD_MESSAGE))
     } else {
       inProgressSignIn
         .prepareFirstFactor(
           SignIn.PrepareFirstFactorParams.PhoneCode(phoneNumberId = phoneNumberId)
         )
         .onFailure {
-          onError(it.errorMessage)
+          onError(it.toAuthError())
           ClerkLog.e("Error preparing for phone code: $it")
         }
     }
@@ -144,7 +148,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareSecondFactorEmailCode(
     inProgressSignIn: SignIn,
     emailAddressId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -153,13 +157,13 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for email code: strategy no longer supported for second factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error(UNAVAILABLE_METHOD_MESSAGE))
     } else {
       inProgressSignIn
         .prepareSecondFactor(emailAddressId = emailAddressId)
         .onSuccess { ClerkLog.v("Successfully prepared second factor for email code") }
         .onFailure {
-          onError(it.errorMessage)
+          onError(it.toAuthError())
           ClerkLog.e("Error preparing second factor for email code: $it")
         }
     }
@@ -168,7 +172,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareFirstFactorEmailCode(
     inProgressSignIn: SignIn,
     emailAddressId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -177,7 +181,7 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for email code: strategy no longer supported for first factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error(UNAVAILABLE_METHOD_MESSAGE))
     } else {
       inProgressSignIn
         .prepareFirstFactor(
@@ -185,8 +189,8 @@ internal class SignInPrepareHandler {
         )
         .onSuccess { ClerkLog.v("Successfully prepared for email code: $it") }
         .onFailure {
-          onError(it.errorMessage)
-          ClerkLog.e("Error preparing for email code: ${it.errorMessage}")
+          onError(it.toAuthError())
+          ClerkLog.e("Error preparing for email code: $it")
         }
     }
   }

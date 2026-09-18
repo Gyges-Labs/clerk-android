@@ -3,7 +3,6 @@ package com.clerk.ui.signin.alternativemethods
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clerk.api.Clerk
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signin.SignIn
@@ -11,6 +10,7 @@ import com.clerk.api.sso.OAuthProvider
 import com.clerk.api.sso.ResultType
 import com.clerk.ui.auth.AuthenticationViewState
 import com.clerk.ui.auth.isSSOCancellation
+import com.clerk.ui.core.error.toAuthError
 import com.clerk.ui.signin.authenticateWithRedirect
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,7 +46,7 @@ internal class AlternativeMethodsViewModel : ViewModel() {
             if (it.isSSOCancellation) {
               AuthenticationViewState.Idle
             } else {
-              AuthenticationViewState.Error(it.errorMessage)
+              it.toAuthError()
             }
         }
     }

@@ -10,6 +10,7 @@ import com.clerk.api.signup.SignUp
 import com.clerk.api.signup.update
 import com.clerk.ui.auth.AuthenticationViewState
 import com.clerk.ui.auth.guardSignUp
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,7 +53,7 @@ internal class CollectFieldViewModel : ViewModel() {
               "CollectFieldViewModel - updateSignUp - failed to update sign up: ${it.errorMessage}"
             )
             withContext(Dispatchers.Main) {
-              _state.value = AuthenticationViewState.Error(it.errorMessage)
+              _state.value = it.toAuthError()
             }
           }
       }

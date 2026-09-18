@@ -13,6 +13,7 @@ import com.clerk.api.signup.emailVerificationStrategy
 import com.clerk.api.signup.prepareVerification
 import com.clerk.ui.auth.AuthenticationViewState
 import com.clerk.ui.auth.VerificationUiState
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -46,7 +47,7 @@ internal class SignUpCodeViewModel : ViewModel() {
         }
       signUp
         .onSuccess { _state.value = AuthenticationViewState.Success.SignUp(it) }
-        .onFailure { _state.value = AuthenticationViewState.Error(it.errorMessage) }
+        .onFailure { _state.value = it.toAuthError() }
     }
   }
 
@@ -68,7 +69,7 @@ internal class SignUpCodeViewModel : ViewModel() {
         }
         .onFailure {
           _verificationState.value = VerificationUiState.Error(it.errorMessage)
-          _state.value = AuthenticationViewState.Error(it.errorMessage)
+          _state.value = it.toAuthError()
         }
     }
   }

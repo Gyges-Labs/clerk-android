@@ -1,12 +1,13 @@
 package com.clerk.ui.signin.code
 
 import com.clerk.api.log.ClerkLog
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signin.SignIn
 import com.clerk.api.signin.attemptFirstFactor
 import com.clerk.api.signin.attemptSecondFactor
+import com.clerk.ui.auth.AuthenticationViewState
+import com.clerk.ui.core.error.toAuthError
 
 internal class SignInAttemptHandler {
 
@@ -14,14 +15,14 @@ internal class SignInAttemptHandler {
     inProgressSignIn: SignIn,
     code: String,
     onSuccessCallback: suspend (SignIn) -> Unit,
-    onErrorCallback: suspend (String?) -> Unit,
+    onErrorCallback: suspend (AuthenticationViewState.Error) -> Unit,
   ) {
     inProgressSignIn
       .attemptSecondFactor(SignIn.AttemptSecondFactorParams.TOTP(code = code))
       .onSuccess { onSuccessCallback(it) }
       .onFailure {
         ClerkLog.e("Error attempting TOTP code: $it")
-        onErrorCallback(it.errorMessage)
+        onErrorCallback(it.toAuthError())
       }
   }
 
@@ -29,14 +30,14 @@ internal class SignInAttemptHandler {
     inProgressSignIn: SignIn,
     code: String,
     onSuccessCallback: suspend (SignIn) -> Unit,
-    onErrorCallback: suspend (String?) -> Unit,
+    onErrorCallback: suspend (AuthenticationViewState.Error) -> Unit,
   ) {
     inProgressSignIn
       .attemptFirstFactor(SignIn.AttemptFirstFactorParams.ResetPasswordPhoneCode(code = code))
       .onSuccess { onSuccessCallback(it) }
       .onFailure {
         ClerkLog.e("Error attempting reset password phone code: $it")
-        onErrorCallback(it.errorMessage)
+        onErrorCallback(it.toAuthError())
       }
   }
 
@@ -44,14 +45,14 @@ internal class SignInAttemptHandler {
     inProgressSignIn: SignIn,
     code: String,
     onSuccessCallback: suspend (SignIn) -> Unit,
-    onErrorCallback: suspend (String?) -> Unit,
+    onErrorCallback: suspend (AuthenticationViewState.Error) -> Unit,
   ) {
     inProgressSignIn
       .attemptFirstFactor(SignIn.AttemptFirstFactorParams.ResetPasswordEmailCode(code = code))
       .onSuccess { onSuccessCallback(it) }
       .onFailure {
         ClerkLog.e("Error attempting reset password email code: $it")
-        onErrorCallback(it.errorMessage)
+        onErrorCallback(it.toAuthError())
       }
   }
 
@@ -60,7 +61,7 @@ internal class SignInAttemptHandler {
     code: String,
     isSecondFactor: Boolean,
     onSuccessCallback: suspend (SignIn) -> Unit,
-    onErrorCallback: suspend (String?) -> Unit,
+    onErrorCallback: suspend (AuthenticationViewState.Error) -> Unit,
   ) {
     if (isSecondFactor) {
       inProgressSignIn
@@ -68,7 +69,7 @@ internal class SignInAttemptHandler {
         .onSuccess { onSuccessCallback(it) }
         .onFailure {
           ClerkLog.e("Error attempting phone code as second factor: $it")
-          onErrorCallback(it.errorMessage)
+          onErrorCallback(it.toAuthError())
         }
     } else {
       inProgressSignIn
@@ -76,7 +77,7 @@ internal class SignInAttemptHandler {
         .onSuccess { onSuccessCallback(it) }
         .onFailure {
           ClerkLog.e("Error attempting phone code: $it")
-          onErrorCallback(it.errorMessage)
+          onErrorCallback(it.toAuthError())
         }
     }
   }
@@ -86,7 +87,7 @@ internal class SignInAttemptHandler {
     code: String,
     isSecondFactor: Boolean,
     onSuccessCallback: suspend (SignIn) -> Unit,
-    onErrorCallback: suspend (String?) -> Unit,
+    onErrorCallback: suspend (AuthenticationViewState.Error) -> Unit,
   ) {
     if (isSecondFactor) {
       inProgressSignIn
@@ -94,7 +95,7 @@ internal class SignInAttemptHandler {
         .onSuccess { onSuccessCallback(it) }
         .onFailure {
           ClerkLog.e("Error attempting email code as second factor: $it")
-          onErrorCallback(it.errorMessage)
+          onErrorCallback(it.toAuthError())
         }
     } else {
       inProgressSignIn
@@ -102,7 +103,7 @@ internal class SignInAttemptHandler {
         .onSuccess { onSuccessCallback(it) }
         .onFailure {
           ClerkLog.e("Error attempting email code: $it")
-          onErrorCallback(it.errorMessage)
+          onErrorCallback(it.toAuthError())
         }
     }
   }

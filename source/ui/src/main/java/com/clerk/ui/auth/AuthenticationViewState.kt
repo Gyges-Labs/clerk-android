@@ -34,7 +34,19 @@ internal sealed interface AuthenticationViewState {
     data class SessionTaskComplete(val session: Session?) : Success
   }
 
-  data class Error(val message: String?) : AuthenticationViewState
+  /**
+   * Indicates that the operation failed.
+   *
+   * @property message The message the SDK or API produced, in the API's language.
+   * @property code The API's stable error code, kept untranslated so the display boundary can
+   *   resolve localized copy for it. `null` when the failure carries no code.
+   * @property paramName The form field the failure belongs to, when the API names one.
+   */
+  data class Error(
+    val message: String? = null,
+    val code: String? = null,
+    val paramName: String? = null,
+  ) : AuthenticationViewState
 }
 
 internal val ClerkResult.Failure<*>.isSSOCancellation: Boolean

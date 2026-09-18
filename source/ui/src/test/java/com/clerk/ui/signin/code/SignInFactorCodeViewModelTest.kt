@@ -297,8 +297,8 @@ class SignInFactorCodeViewModelTest {
       )
     } coAnswers
       {
-        val onError = args[4] as suspend (String?) -> Unit
-        onError("error")
+        val onError = args[4] as suspend (AuthenticationViewState.Error) -> Unit
+        onError(AuthenticationViewState.Error("error"))
       }
 
     viewModel.state.test {
