@@ -56,9 +56,19 @@ tasks
   .matching { it.name.matches(Regex("report.+ComposeMappingErrors")) }
   .configureEach { enabled = false }
 
+// Fork builds publish this module -- and only this module -- under their own group and version:
+//   ./gradlew :source:ui:publishToMavenLocal -PforkGroup=com.example -PforkVersion=1.1.7-fork.1
+// :source:api and :source:telemetry keep their upstream coordinates, so the generated POM and
+// module metadata still resolve com.clerk:clerk-android-api and com.clerk:clerk-android-telemetry
+// from Maven Central and a fork build stays a drop-in replacement for the UI artifact alone.
+// Without either property this is exactly an upstream build.
+val publishGroup = providers.gradleProperty("forkGroup").getOrElse("com.clerk")
+val publishVersion =
+  providers.gradleProperty("forkVersion").getOrElse(property("CLERK_UI_VERSION") as String)
+
 // Configure Maven publishing for this module
 mavenPublishing {
-  coordinates("com.clerk", "clerk-android-ui", property("CLERK_UI_VERSION") as String)
+  coordinates(publishGroup, "clerk-android-ui", publishVersion)
   publishToMavenCentral()
   // Skip signing for local publishing: ./gradlew publishToMavenLocal
   // -PRELEASE_SIGNING_ENABLED=false
