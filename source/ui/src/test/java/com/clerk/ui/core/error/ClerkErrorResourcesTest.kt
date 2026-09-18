@@ -4,9 +4,11 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.clerk.ui.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 
 /**
  * The display helper treats a blank resource as "this language has no SDK copy" and falls through
@@ -35,5 +37,20 @@ class ClerkErrorResourcesTest {
       "No internet connection. Check your network connection and try again.",
       context.getString(R.string.clerk_error_network_error),
     )
+  }
+
+  @Test
+  fun japaneseCarriesCopyForEveryDeclaredCode() {
+    RuntimeEnvironment.setQualifiers("+ja")
+    val declared =
+      Class.forName("com.clerk.ui.R\$string")
+        .declaredFields
+        .filter { it.name.startsWith("clerk_error_") }
+        .map { it.name to it.getInt(null) }
+
+    assertTrue("expected the generated table, found ${declared.size}", declared.size >= 74)
+    declared.forEach { (name, id) ->
+      assertTrue("$name has no Japanese copy", context.getString(id).isNotBlank())
+    }
   }
 }
