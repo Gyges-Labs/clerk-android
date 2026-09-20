@@ -20,16 +20,26 @@ import com.clerk.ui.R
 import com.clerk.ui.core.dimens.dp8
 import com.clerk.ui.theme.ClerkMaterialTheme
 
+/**
+ * Whether [SecuredByClerkView] renders anything right now.
+ *
+ * Callers that lay out spacing around the badge need the same answer the badge gives itself,
+ * otherwise they reserve room for a composable that emits nothing.
+ */
+@Composable
+internal fun isSecuredByClerkVisible(hideWhenDevelopmentModeWarning: Boolean = true): Boolean {
+  val isInitialized by Clerk.isInitialized.collectAsStateWithLifecycle()
+  val shouldHideForDevelopmentMode =
+    hideWhenDevelopmentModeWarning && isInitialized && Clerk.shouldShowDevelopmentModeWarning
+  return Clerk.isBranded && !shouldHideForDevelopmentMode
+}
+
 @Composable
 internal fun SecuredByClerkView(
   modifier: Modifier = Modifier,
   hideWhenDevelopmentModeWarning: Boolean = true,
 ) {
-  val isInitialized by Clerk.isInitialized.collectAsStateWithLifecycle()
-  val shouldHideForDevelopmentMode =
-    hideWhenDevelopmentModeWarning && isInitialized && Clerk.shouldShowDevelopmentModeWarning
-
-  if (Clerk.isBranded && !shouldHideForDevelopmentMode) {
+  if (isSecuredByClerkVisible(hideWhenDevelopmentModeWarning)) {
     ClerkMaterialTheme {
       Row(
         modifier = Modifier.then(modifier),

@@ -123,7 +123,7 @@ private fun SignInFactorOnePasswordViewImpl(
       isLoading = state is AuthenticationViewState.Loading,
       icons =
         ClerkButtonDefaults.icons(
-          trailingIcon = R.drawable.ic_triangle_right,
+          trailingIcon = ClerkButtonDefaults.continueTrailingIcon,
           trailingIconColor = ClerkMaterialTheme.colors.primaryForeground,
         ),
     )

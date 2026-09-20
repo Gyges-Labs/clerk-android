@@ -294,7 +294,7 @@ internal fun AuthStartViewImpl(
             isEnabled = isContinueEnabled,
             icons =
               ClerkButtonDefaults.icons(
-                trailingIcon = R.drawable.ic_triangle_right,
+                trailingIcon = ClerkButtonDefaults.continueTrailingIcon,
                 trailingIconColor = ClerkMaterialTheme.colors.primaryForeground,
               ),
             onClick = onSubmit,

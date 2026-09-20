@@ -42,6 +42,7 @@ import com.clerk.ui.core.dimens.dp2
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.dimens.dp6
 import com.clerk.ui.theme.ClerkMaterialTheme
+import com.clerk.ui.theme.clerkButtonShape
 
 /**
  * A custom button component styled according to Clerk's design system.
@@ -171,12 +172,12 @@ private fun ClerkButtonImpl(
     val tokens =
       buildButtonTokens(config = configuration, isPressed = clerkButtonState.isPressedCombined)
 
-    val surfaceModifier =
-      Modifier.height(tokens.height).then(modifier).clip(ClerkMaterialTheme.shape)
+    val buttonShape = clerkButtonShape
+    val surfaceModifier = Modifier.height(tokens.height).then(modifier).clip(buttonShape)
 
     Button(
       modifier = surfaceModifier,
-      shape = ClerkMaterialTheme.shape,
+      shape = buttonShape,
       enabled = clerkButtonState.isEnabled,
       interactionSource = interactionSource,
       contentPadding = paddingValues,

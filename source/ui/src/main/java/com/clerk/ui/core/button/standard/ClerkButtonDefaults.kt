@@ -4,11 +4,23 @@ import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import com.clerk.ui.R
 import com.clerk.ui.core.dimens.dp12
 import com.clerk.ui.core.dimens.dp4
+import com.clerk.ui.theme.ClerkUiStyle
+import com.clerk.ui.theme.LocalClerkUiStyle
 
 /** Contains default values for Clerk buttons. */
 object ClerkButtonDefaults {
+
+  /**
+   * The trailing icon an auth flow "Continue" button carries: the SDK's triangle, or `null` when
+   * the host turned it off with [ClerkUiStyle.showContinueIcon].
+   */
+  internal val continueTrailingIcon: Int?
+    @DrawableRes
+    @Composable
+    get() = R.drawable.ic_triangle_right.takeIf { LocalClerkUiStyle.current.showContinueIcon }
 
   /**
    * Creates a [ClerkButtonIcons] configuration for a button.

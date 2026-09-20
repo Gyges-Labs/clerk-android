@@ -106,7 +106,7 @@ private fun SignInFactorTwoBackupCodeViewImpl(
       isLoading = state is AuthenticationViewState.Loading,
       isEnabled = authState.signInBackupCode.isNotEmpty(),
       onClick = onSubmit,
-      icons = ClerkButtonDefaults.icons(trailingIcon = R.drawable.ic_triangle_right),
+      icons = ClerkButtonDefaults.icons(trailingIcon = ClerkButtonDefaults.continueTrailingIcon),
     )
     Spacers.Vertical.Spacer24()
     ClerkTextButton(

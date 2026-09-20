@@ -18,7 +18,10 @@ import com.clerk.api.ui.ClerkTheme
 import com.clerk.ui.core.dimens.dp6
 import com.clerk.ui.core.dimens.dp8
 import com.clerk.ui.theme.ClerkMaterialTheme
+import com.clerk.ui.theme.ClerkUiStyle
 import com.clerk.ui.theme.DefaultColors
+import com.clerk.ui.theme.clerkButtonShape
+import com.clerk.ui.theme.linkTextStyle
 
 /**
  * A simple composable that displays a clickable text.
@@ -30,7 +33,8 @@ import com.clerk.ui.theme.DefaultColors
  * @param modifier The [Modifier] to be applied to the button's [Box] container.
  * @param textColor The color of the text. Defaults to the primary color from [ClerkMaterialTheme].
  * @param textStyle The style of the text. Defaults to `titleSmall` typography from
- *   [ClerkMaterialTheme].
+ *   [ClerkMaterialTheme]. [ClerkUiStyle.linkDecoration] is applied on top of whichever style is
+ *   used, so a caller that passes its own style still gets the host's link decoration.
  * @param onClick Lambda to be invoked when the button is clicked.
  */
 @Composable
@@ -48,12 +52,12 @@ fun ClerkTextButton(
 
   ClerkMaterialTheme(clerkTheme = clerkTheme) {
     val resolvedTextColor = textColor ?: ClerkMaterialTheme.colors.primary
-    val resolvedTextStyle = textStyle ?: ClerkMaterialTheme.typography.titleSmall
+    val resolvedTextStyle = linkTextStyle(textStyle ?: ClerkMaterialTheme.typography.titleSmall)
     Box(
       modifier =
         modifier
           .padding(horizontal = dp8)
-          .clip(ClerkMaterialTheme.shape) // masks ripple to this shape
+          .clip(clerkButtonShape) // masks ripple to this shape
           .clickable(
             interactionSource = interaction,
             indication = ripple(bounded = boundedRipple, color = rippleColor),

@@ -53,6 +53,7 @@ import com.clerk.ui.core.dimens.dp6
 import com.clerk.ui.core.dimens.dp8
 import com.clerk.ui.core.extensions.withDarkVariant
 import com.clerk.ui.theme.ClerkMaterialTheme
+import com.clerk.ui.theme.clerkButtonShape
 import kotlinx.collections.immutable.persistentListOf
 
 private const val DISABLED_ICON_ALPHA = 0.5f
@@ -157,6 +158,7 @@ internal fun ClerkSocialButtonImpl(
   clerkTheme: ClerkTheme? = null,
 ) {
   ClerkMaterialTheme(clerkTheme = clerkTheme) {
+    val buttonShape = clerkButtonShape
     BoxWithConstraints {
       val availableWidth = LocalDensity.current.run { constraints.maxWidth.toDp() }
       val iconOnly = forceIconOnly || availableWidth <= 180.dp
@@ -166,7 +168,7 @@ internal fun ClerkSocialButtonImpl(
           Button(
             enabled = isEnabled,
             onClick = { onClick(provider) },
-            shape = ClerkMaterialTheme.shape,
+            shape = buttonShape,
             interactionSource = interactionSource,
             elevation = null,
             colors = getButtonColors(isPressedCombined),
@@ -194,7 +196,7 @@ internal fun ClerkSocialButtonImpl(
         Button(
           enabled = isEnabled,
           onClick = { onClick(provider) },
-          shape = ClerkMaterialTheme.shape,
+          shape = buttonShape,
           interactionSource = interactionSource,
           elevation = null,
           colors = getButtonColors(isPressedCombined),

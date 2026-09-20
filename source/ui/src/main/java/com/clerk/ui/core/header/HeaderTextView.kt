@@ -13,15 +13,17 @@ import androidx.compose.ui.unit.sp
 import com.clerk.ui.core.dimens.dp8
 import com.clerk.ui.core.extensions.withMediumWeight
 import com.clerk.ui.theme.ClerkMaterialTheme
+import com.clerk.ui.theme.LocalClerkUiStyle
 
 @Composable
 internal fun HeaderTextView(text: String, type: HeaderType, modifier: Modifier = Modifier) {
   val (style, color) =
     when (type) {
       HeaderType.Title ->
-        ClerkMaterialTheme.typography.titleMedium
-          .withMediumWeight()
-          .copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = 0.sp) to
+        (LocalClerkUiStyle.current.authTitleStyle
+          ?: ClerkMaterialTheme.typography.titleMedium
+            .withMediumWeight()
+            .copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = 0.sp)) to
           ClerkMaterialTheme.colors.foreground
       HeaderType.Subtitle ->
         ClerkMaterialTheme.typography.bodyLarge to ClerkMaterialTheme.colors.mutedForeground
