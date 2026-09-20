@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -189,9 +188,8 @@ private fun ClerkButtonImpl(
         },
       colors =
         ButtonDefaults.buttonColors(
-          containerColor =
-            if (clerkButtonState.isEnabled) tokens.backgroundColor
-            else tokens.backgroundColor.copy(alpha = 0.5f)
+          containerColor = tokens.backgroundColor,
+          disabledContainerColor = tokens.backgroundColor.copy(alpha = 0.5f),
         ),
       onClick = onClick,
     ) {
