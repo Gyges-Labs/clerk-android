@@ -311,9 +311,9 @@ private fun PhoneNumberInput(
       colors =
         OutlinedTextFieldDefaults.colors(
           unfocusedBorderColor = computedColors.inputBorder,
-          focusedBorderColor = ClerkMaterialTheme.colors.primary,
-          focusedContainerColor = ClerkMaterialTheme.colors.background,
-          unfocusedContainerColor = ClerkMaterialTheme.colors.background,
+          focusedBorderColor = ClerkMaterialTheme.colors.ring,
+          focusedContainerColor = ClerkMaterialTheme.colors.input,
+          unfocusedContainerColor = ClerkMaterialTheme.colors.input,
           errorBorderColor = MaterialTheme.colorScheme.error,
           focusedLabelColor = ClerkMaterialTheme.colors.primary,
           unfocusedLabelColor = ClerkMaterialTheme.colors.mutedForeground,
