@@ -69,7 +69,6 @@ import com.clerk.ui.core.dimens.dp8
 import com.clerk.ui.core.error.ClerkErrorSnackbar
 import com.clerk.ui.core.extensions.withMediumWeight
 import com.clerk.ui.core.footer.SecuredByClerkView
-import com.clerk.ui.core.footer.isSecuredByClerkVisible
 import com.clerk.ui.core.header.HeaderTextView
 import com.clerk.ui.core.header.HeaderType
 import com.clerk.ui.core.input.ClerkTextField
@@ -185,10 +184,7 @@ private fun AuthScaffoldContent(
     }
     Spacer(modifier = Modifier.height(config.spacingAfterIdentifier))
     content()
-    if (isSecuredByClerkVisible()) {
-      Spacers.Vertical.Spacer32()
-      SecuredByClerkView()
-    }
+    SecuredByClerkView(modifier = Modifier.padding(top = dp32))
   }
 }
 

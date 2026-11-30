@@ -15,8 +15,9 @@ import androidx.compose.ui.unit.Dp
  * Presentation knobs an embedding app can set for the prebuilt UI, beyond what
  * [com.clerk.api.ui.ClerkTheme] already covers.
  *
- * Every field is nullable or carries the SDK's current behaviour as its default, so an app that
- * provides nothing renders exactly as before. Supply the whole object once, around the SDK view:
+ * The defaults use the fork's appearance, including its themed input surfaces and footer spacing.
+ * Provide a style around the SDK view to override individual values.
+ *
  * ```
  * CompositionLocalProvider(LocalClerkUiStyle provides ClerkUiStyle(buttonRadius = 24.dp)) {
  *   AuthView(...)
@@ -51,7 +52,7 @@ public data class ClerkUiStyle(
  *
  * The SDK never provides this local itself -- it re-enters its own theme per component, which
  * re-provides only the theme's locals -- so a value provided outside a Clerk view reaches every
- * component inside it. Defaults to `ClerkUiStyle()`, which is the SDK's stock appearance.
+ * component inside it. The default is the fork's appearance without host overrides.
  */
 @SuppressLint("ComposeCompositionLocalUsage")
 public val LocalClerkUiStyle: ProvidableCompositionLocal<ClerkUiStyle> = staticCompositionLocalOf {
