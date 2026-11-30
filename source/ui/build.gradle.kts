@@ -50,7 +50,11 @@ tasks
   .configureEach { enabled = false }
 
 mavenPublishing {
-  coordinates("com.clerk", "clerk-android-ui", property("CLERK_UI_VERSION") as String)
+  coordinates(
+    providers.gradleProperty("forkGroup").getOrElse("com.clerk"),
+    "clerk-android-ui",
+    providers.gradleProperty("forkVersion").getOrElse(property("CLERK_UI_VERSION") as String),
+  )
   publishToMavenCentral()
   if (providers.gradleProperty("RELEASE_SIGNING_ENABLED").orNull != "false") {
     signAllPublications()
