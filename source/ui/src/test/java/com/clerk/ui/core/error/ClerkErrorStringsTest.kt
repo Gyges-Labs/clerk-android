@@ -45,6 +45,23 @@ class ClerkErrorStringsTest {
   }
 
   @Test
+  fun `password sign-in chooses recovery copy even when the API names the password field`() {
+    val signInResources =
+      mapOf(
+        "form_password_compromised" to R.string.clerk_error_form_password_compromised__sign_in,
+        "form_password_pwned" to R.string.clerk_error_form_password_pwned__sign_in,
+        "form_password_untrusted" to R.string.clerk_error_form_password_untrusted__sign_in,
+      )
+    for ((code, id) in signInResources) {
+      assertEquals(id, errorStringRes(code, "password", passwordSignIn = true))
+    }
+    assertEquals(
+      R.string.clerk_error_form_password_pwned,
+      errorStringRes("form_password_pwned", "password"),
+    )
+  }
+
+  @Test
   fun `resolves a code that takes no field`() {
     assertEquals(
       R.string.clerk_error_form_password_incorrect,
@@ -80,7 +97,12 @@ class ClerkErrorStringsTest {
 
     assertTrue(declared.size >= 74, "expected the generated table, found ${declared.size} entries")
     declared.forEach { (code, id) ->
-      assertEquals(id, errorStringRes(code, null), "clerk_error_$code is not reachable")
+      val apiCode = code.substringBefore("__")
+      val variant = code.substringAfter("__", "")
+      val actual =
+        if (variant == "sign_in") errorStringRes(apiCode, "password", passwordSignIn = true)
+        else errorStringRes(apiCode, variant)
+      assertEquals(id, actual, "clerk_error_$code is not reachable")
     }
   }
 

@@ -10,6 +10,7 @@ import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signin.SignIn
 import com.clerk.api.signin.authenticateWithPasskey
 import com.clerk.ui.auth.AuthenticationViewState
+import com.clerk.ui.core.error.toAuthError
 import com.clerk.ui.core.log.ClerkLog
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -32,7 +33,7 @@ internal class PasskeyViewModel : ViewModel() {
             if (it.shouldSuppressCredentialFlowError) {
               AuthenticationViewState.Idle
             } else {
-              AuthenticationViewState.Error(it.resolvedCredentialFlowMessage)
+              it.toAuthError(it.resolvedCredentialFlowMessage)
             }
         }
     }

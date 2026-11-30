@@ -97,7 +97,8 @@ private fun SignInFactorOnePasswordViewImpl(
     authState = authState,
     state = state,
     snackbarHostState = snackbarHostState,
-    onAuthComplete,
+    onAuthComplete = onAuthComplete,
+    passwordSignIn = true,
   ) {
     viewModel.resetState()
   }

@@ -55,9 +55,10 @@ private const val OFFLINE_MESSAGE =
  * [AuthenticationViewState.Error.message] stays the server's own text so it can still be shown when
  * no SDK copy exists for the code.
  */
-internal fun ClerkResult.Failure<ClerkErrorResponse>.toAuthError(): AuthenticationViewState.Error {
+internal fun ClerkResult.Failure<ClerkErrorResponse>.toAuthError(
+  message: String = errorMessage
+): AuthenticationViewState.Error {
   val firstError = error?.errors?.firstOrNull()
-  val message = errorMessage
   return AuthenticationViewState.Error(
     message = message,
     code = firstError?.code ?: networkErrorCodeOrNull(throwable, message),
@@ -83,16 +84,22 @@ internal fun networkErrorCodeOrNull(throwable: Throwable?, message: String?): St
  * Resolves the SDK copy for an error code, preferring copy written for a specific form field.
  *
  * `form_param_format_invalid` on the email field reads better than the generic wording, so
- * `"<code>__<paramName>"` is tried before `"<code>"`.
+ * `"<code>__<paramName>"` is tried before `"<code>"`. Password setup and sign-in can both return
+ * `param_name=password`. Only the sign-in screen selects the recovery copy for that operation.
  *
  * @return the string resource to show, or `null` when the SDK has no copy for this code.
  */
 @StringRes
-internal fun errorStringRes(code: String?, paramName: String?): Int? {
+internal fun errorStringRes(
+  code: String?,
+  paramName: String?,
+  passwordSignIn: Boolean = false,
+): Int? {
   if (code.isNullOrEmpty()) return null
+  val signInResource = if (passwordSignIn) PASSWORD_SIGN_IN_RES[code] else null
   val fieldResource =
     if (paramName.isNullOrEmpty()) null else ERROR_STRING_RES["${code}__$paramName"]
-  return fieldResource ?: ERROR_STRING_RES[code]
+  return signInResource ?: fieldResource ?: ERROR_STRING_RES[code]
 }
 
 /**
@@ -106,7 +113,9 @@ internal fun errorStringRes(code: String?, paramName: String?): Int? {
 internal fun localizedAuthErrorMessage(
   error: AuthenticationViewState.Error,
   fallback: String,
-): String = localizedErrorMessage(error.message, error.code, error.paramName, fallback)
+  passwordSignIn: Boolean = false,
+): String =
+  localizedErrorMessage(error.message, error.code, error.paramName, fallback, passwordSignIn)
 
 /** [localizedAuthErrorMessage] for error states that are not [AuthenticationViewState.Error]. */
 @Composable
@@ -115,10 +124,18 @@ internal fun localizedErrorMessage(
   code: String?,
   paramName: String?,
   fallback: String = stringResource(R.string.something_went_wrong_please_try_again),
+  passwordSignIn: Boolean = false,
 ): String =
-  errorStringRes(code, paramName)?.let { stringResource(it) }?.takeIf { it.isNotBlank() }
-    ?: message
-    ?: fallback
+  errorStringRes(code, paramName, passwordSignIn)
+    ?.let { stringResource(it) }
+    ?.takeIf { it.isNotBlank() } ?: message ?: fallback
+
+private val PASSWORD_SIGN_IN_RES =
+  mapOf(
+    "form_password_compromised" to R.string.clerk_error_form_password_compromised__sign_in,
+    "form_password_pwned" to R.string.clerk_error_form_password_pwned__sign_in,
+    "form_password_untrusted" to R.string.clerk_error_form_password_untrusted__sign_in,
+  )
 
 // BEGIN generated error-code table -- see scratchpad/gen-clerk-errors.py
 private val ERROR_STRING_RES: Map<String, Int> =
@@ -157,7 +174,6 @@ private val ERROR_STRING_RES: Map<String, Int> =
     "form_param_type_invalid__phone_number" to
       R.string.clerk_error_form_param_type_invalid__phone_number,
     "form_param_value_invalid" to R.string.clerk_error_form_param_value_invalid,
-    "form_password_compromised__sign_in" to R.string.clerk_error_form_password_compromised__sign_in,
     "form_password_incorrect" to R.string.clerk_error_form_password_incorrect,
     "form_password_length_too_short" to R.string.clerk_error_form_password_length_too_short,
     "form_password_matches_identifier" to R.string.clerk_error_form_password_matches_identifier,
@@ -165,10 +181,8 @@ private val ERROR_STRING_RES: Map<String, Int> =
     "form_password_or_identifier_incorrect" to
       R.string.clerk_error_form_password_or_identifier_incorrect,
     "form_password_pwned" to R.string.clerk_error_form_password_pwned,
-    "form_password_pwned__sign_in" to R.string.clerk_error_form_password_pwned__sign_in,
     "form_password_size_in_bytes_exceeded" to
       R.string.clerk_error_form_password_size_in_bytes_exceeded,
-    "form_password_untrusted__sign_in" to R.string.clerk_error_form_password_untrusted__sign_in,
     "form_password_validation_failed" to R.string.clerk_error_form_password_validation_failed,
     "form_username_invalid_character" to R.string.clerk_error_form_username_invalid_character,
     "form_username_needs_non_number_char" to

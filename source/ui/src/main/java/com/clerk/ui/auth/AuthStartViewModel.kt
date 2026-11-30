@@ -117,7 +117,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
                 "Automatic passkey sign-in failed: ${result.resolvedCredentialFlowMessage}"
               )
               withContext(Dispatchers.Main) {
-                _state.value = AuthState.Error(result.resolvedCredentialFlowMessage)
+                _state.value = result.toAuthStateError(result.resolvedCredentialFlowMessage)
               }
             }
           }
@@ -329,7 +329,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
                   startOAuthWithSignUp = startOAuthWithSignUp,
                   unsafeMetadata = unsafeMetadata,
                 )
-              else -> _state.value = AuthState.OAuthState.Error(it.resolvedCredentialFlowMessage)
+              else -> _state.value = it.toOAuthStateError(it.resolvedCredentialFlowMessage)
             }
           }
         }
@@ -454,12 +454,14 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
 }
 
 /** Keeps the API's error code alongside its message so the view can localize the code. */
-private fun ClerkResult.Failure<ClerkErrorResponse>.toAuthStateError() =
-  AuthStartViewModel.AuthState.Error(errorMessage, clerkErrorCode, clerkErrorParamName)
+private fun ClerkResult.Failure<ClerkErrorResponse>.toAuthStateError(
+  message: String = errorMessage
+) = AuthStartViewModel.AuthState.Error(message, clerkErrorCode, clerkErrorParamName)
 
 /** [toAuthStateError] for the OAuth branch, which carries its own error state. */
-private fun ClerkResult.Failure<ClerkErrorResponse>.toOAuthStateError() =
-  AuthStartViewModel.AuthState.OAuthState.Error(errorMessage, clerkErrorCode, clerkErrorParamName)
+private fun ClerkResult.Failure<ClerkErrorResponse>.toOAuthStateError(
+  message: String = errorMessage
+) = AuthStartViewModel.AuthState.OAuthState.Error(message, clerkErrorCode, clerkErrorParamName)
 
 private fun SignIn.requiresEnterpriseSSO(): Boolean =
   startingFirstFactor?.strategyType == Strategy.EnterpriseSso
