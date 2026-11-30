@@ -1,14 +1,16 @@
 package com.clerk.ui.core.error
 
 import android.content.Context
+import android.content.res.Configuration
 import androidx.test.core.app.ApplicationProvider
 import com.clerk.ui.R
+import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 
 /**
  * The display helper treats a blank resource as "this language has no SDK copy" and falls through
@@ -40,17 +42,48 @@ class ClerkErrorResourcesTest {
   }
 
   @Test
-  fun japaneseCarriesCopyForEveryDeclaredCode() {
-    RuntimeEnvironment.setQualifiers("+ja")
-    val declared =
+  fun everySupportedLanguageHasLocalizedErrorMessages() {
+    val ids =
       Class.forName("com.clerk.ui.R\$string")
         .declaredFields
         .filter { it.name.startsWith("clerk_error_") }
-        .map { it.name to it.getInt(null) }
-
-    assertTrue("expected the generated table, found ${declared.size}", declared.size >= 74)
-    declared.forEach { (name, id) ->
-      assertTrue("$name has no Japanese copy", context.getString(id).isNotBlank())
+        .associate { it.name to it.getInt(null) }
+    val languages =
+      listOf(
+        "ar",
+        "de",
+        "el",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "tr",
+        "uk",
+        "zh-CN",
+      )
+    val english = resourcesFor("en")
+    for (language in languages) {
+      val localized = resourcesFor(language)
+      for ((name, id) in ids) {
+        val text = localized.getString(id)
+        assertTrue("$language/$name is empty", text.isNotBlank())
+        assertNotEquals("$language/$name falls back to English", english.getString(id), text)
+      }
     }
   }
+
+  private fun resourcesFor(language: String) =
+    context
+      .createConfigurationContext(
+        Configuration(context.resources.configuration).apply {
+          setLocale(Locale.forLanguageTag(language))
+        }
+      )
+      .resources
 }
