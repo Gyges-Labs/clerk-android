@@ -86,20 +86,11 @@ private fun SignInFactorOneForgotPasswordViewImpl(
 ) {
   val authState = LocalAuthState.current
   val context = LocalContext.current
-  val defaultErrorMessage = stringResource(R.string.something_went_wrong_please_try_again)
   val state by viewModel.state.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
 
-  val errorState = state as? ResetPasswordViewState.Error
-  val errorMessage =
-    if (errorState == null) defaultErrorMessage
-    else
-      localizedErrorMessage(
-        message = errorState.message,
-        code = errorState.code,
-        paramName = errorState.paramName,
-        fallback = defaultErrorMessage,
-      )
+  val error = state as? ResetPasswordViewState.Error
+  val errorMessage = localizedErrorMessage(error?.message, error?.code, error?.paramName)
 
   LaunchedEffect(state, errorMessage) {
     when (val s = state) {

@@ -90,12 +90,9 @@ internal fun networkErrorCodeOrNull(throwable: Throwable?, message: String?): St
 @StringRes
 internal fun errorStringRes(code: String?, paramName: String?): Int? {
   if (code.isNullOrEmpty()) return null
-  if (!paramName.isNullOrEmpty()) {
-    ERROR_STRING_RES["${code}__$paramName"]?.let {
-      return it
-    }
-  }
-  return ERROR_STRING_RES[code]
+  val fieldResource =
+    if (paramName.isNullOrEmpty()) null else ERROR_STRING_RES["${code}__$paramName"]
+  return fieldResource ?: ERROR_STRING_RES[code]
 }
 
 /**
@@ -117,7 +114,7 @@ internal fun localizedErrorMessage(
   message: String?,
   code: String?,
   paramName: String?,
-  fallback: String,
+  fallback: String = stringResource(R.string.something_went_wrong_please_try_again),
 ): String =
   errorStringRes(code, paramName)?.let { stringResource(it) }?.takeIf { it.isNotBlank() }
     ?: message

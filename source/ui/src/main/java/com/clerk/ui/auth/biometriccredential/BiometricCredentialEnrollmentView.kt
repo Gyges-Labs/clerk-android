@@ -39,21 +39,16 @@ internal fun BiometricCredentialEnrollmentView(
   val authState = LocalAuthState.current
   val state by viewModel.state.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
-  val generic = stringResource(R.string.something_went_wrong_please_try_again)
 
   fun continueAfterEnrollmentPrompt() {
     authState.handleSessionTaskCompletion(Clerk.session, onAuthComplete)
   }
 
-  // Resolved here rather than in the effect below: the error state carries the API's code, and
-  // turning that into copy is a resource lookup, which only composition can do.
-  val errorState = state as? BiometricCredentialEnrollmentViewModel.State.Error
-  val errorMessage =
-    if (errorState == null) generic
-    else localizedErrorMessage(errorState.message, errorState.code, errorState.paramName, generic)
+  val error = state as? BiometricCredentialEnrollmentViewModel.State.Error
+  val errorMessage = localizedErrorMessage(error?.message, error?.code, error?.paramName)
 
   LaunchedEffect(state, errorMessage) {
-    when (val s = state) {
+    when (state) {
       is BiometricCredentialEnrollmentViewModel.State.Enrolled -> {
         viewModel.resetState()
         continueAfterEnrollmentPrompt()
