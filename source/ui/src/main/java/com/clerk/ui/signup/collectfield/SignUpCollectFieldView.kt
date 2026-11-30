@@ -129,7 +129,7 @@ private fun SignUpCollectFieldViewImpl(
         modifier = Modifier.fillMaxWidth().testTag(ClerkTestTags.Auth.SignUp.continueButton),
         isEnabled = continueIsEnabled,
         isLoading = state is AuthenticationViewState.Loading,
-        icons = ClerkButtonDefaults.icons(trailingIcon = R.drawable.ic_triangle_right),
+        icons = ClerkButtonDefaults.icons(trailingIcon = ClerkButtonDefaults.continueTrailingIcon),
       )
       if (collectFieldHelper.fieldIsOptional(collectField)) {
         ClerkTextButton(

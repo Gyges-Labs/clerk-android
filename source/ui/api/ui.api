@@ -460,6 +460,32 @@ public final class com/clerk/ui/signup/collectfield/CollectField : java/lang/Enu
 	public static fun values ()[Lcom/clerk/ui/signup/collectfield/CollectField;
 }
 
+public final class com/clerk/ui/theme/ClerkUiStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (Landroidx/compose/ui/unit/Dp;ZLandroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/style/TextDecoration;Landroidx/compose/ui/unit/Dp;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroidx/compose/ui/unit/Dp;ZLandroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/style/TextDecoration;Landroidx/compose/ui/unit/Dp;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun component2 ()Z
+	public final fun component3 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component4 ()Landroidx/compose/ui/text/style/TextDecoration;
+	public final fun component5-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun copy-gl5ZQ9s (Landroidx/compose/ui/unit/Dp;ZLandroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/style/TextDecoration;Landroidx/compose/ui/unit/Dp;)Lcom/clerk/ui/theme/ClerkUiStyle;
+	public static synthetic fun copy-gl5ZQ9s$default (Lcom/clerk/ui/theme/ClerkUiStyle;Landroidx/compose/ui/unit/Dp;ZLandroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/style/TextDecoration;Landroidx/compose/ui/unit/Dp;ILjava/lang/Object;)Lcom/clerk/ui/theme/ClerkUiStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthTitleStyle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getButtonRadius-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun getContentPadding-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun getLinkDecoration ()Landroidx/compose/ui/text/style/TextDecoration;
+	public final fun getShowContinueIcon ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/clerk/ui/theme/ClerkUiStyleKt {
+	public static final fun getLocalClerkUiStyle ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
 public final class com/clerk/ui/userbutton/UserButtonKt {
 	public static final fun UserButton (Lcom/clerk/api/ui/ClerkTheme;ZZLjava/util/List;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
