@@ -120,6 +120,7 @@ private fun SignInFactorOneForgotPasswordViewImpl(
 
   ClerkThemedAuthScaffold(
     modifier = modifier,
+    snackbarHostState = snackbarHostState,
     onBackPressed = authState::navigateBack,
     hasLogo = false,
     title = stringResource(R.string.forgot_password),

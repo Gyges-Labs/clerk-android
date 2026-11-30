@@ -99,6 +99,7 @@ private fun SignInFactorAlternativeMethodsViewImpl(
 
   ClerkThemedAuthScaffold(
     modifier = modifier,
+    snackbarHostState = snackbarHostState,
     onBackPressed = { authState.navigateBack() },
     title = stringResource(R.string.use_another_method),
     subtitle = stringResource(R.string.facing_issues_you_can_use_any_of_these_methods_to_sign_in),
