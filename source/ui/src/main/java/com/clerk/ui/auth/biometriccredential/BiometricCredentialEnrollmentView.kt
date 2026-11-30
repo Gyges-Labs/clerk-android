@@ -26,6 +26,7 @@ import com.clerk.ui.core.button.standard.ClerkTextButton
 import com.clerk.ui.core.composition.LocalAuthState
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.dimens.dp64
+import com.clerk.ui.core.error.localizedErrorMessage
 import com.clerk.ui.core.scaffold.ClerkThemedAuthScaffold
 import com.clerk.ui.theme.ClerkMaterialTheme
 
@@ -38,20 +39,22 @@ internal fun BiometricCredentialEnrollmentView(
   val authState = LocalAuthState.current
   val state by viewModel.state.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
-  val generic = stringResource(R.string.something_went_wrong_please_try_again)
 
   fun continueAfterEnrollmentPrompt() {
     authState.handleSessionTaskCompletion(Clerk.session, onAuthComplete)
   }
 
-  LaunchedEffect(state) {
-    when (val s = state) {
+  val error = state as? BiometricCredentialEnrollmentViewModel.State.Error
+  val errorMessage = localizedErrorMessage(error?.message, error?.code, error?.paramName)
+
+  LaunchedEffect(state, errorMessage) {
+    when (state) {
       is BiometricCredentialEnrollmentViewModel.State.Enrolled -> {
         viewModel.resetState()
         continueAfterEnrollmentPrompt()
       }
       is BiometricCredentialEnrollmentViewModel.State.Error -> {
-        snackbarHostState.showSnackbar(s.message ?: generic)
+        snackbarHostState.showSnackbar(errorMessage)
         viewModel.resetState()
       }
       else -> Unit

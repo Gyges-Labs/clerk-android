@@ -36,6 +36,7 @@ import com.clerk.ui.core.button.standard.ClerkButtonDefaults
 import com.clerk.ui.core.composition.LocalAuthState
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.divider.TextDivider
+import com.clerk.ui.core.error.localizedErrorMessage
 import com.clerk.ui.core.scaffold.ClerkThemedAuthScaffold
 import com.clerk.ui.core.spacers.Spacers
 import com.clerk.ui.theme.ClerkMaterialTheme
@@ -85,14 +86,16 @@ private fun SignInFactorOneForgotPasswordViewImpl(
 ) {
   val authState = LocalAuthState.current
   val context = LocalContext.current
-  val defaultErrorMessage = stringResource(R.string.something_went_wrong_please_try_again)
   val state by viewModel.state.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
 
-  LaunchedEffect(state, defaultErrorMessage) {
+  val error = state as? ResetPasswordViewState.Error
+  val errorMessage = localizedErrorMessage(error?.message, error?.code, error?.paramName)
+
+  LaunchedEffect(state, errorMessage) {
     when (val s = state) {
       is ResetPasswordViewState.Error -> {
-        snackbarHostState.showSnackbar(s.message ?: defaultErrorMessage)
+        snackbarHostState.showSnackbar(errorMessage)
         viewModel.resetState()
       }
       ResetPasswordViewState.NotStarted -> {
@@ -117,6 +120,7 @@ private fun SignInFactorOneForgotPasswordViewImpl(
 
   ClerkThemedAuthScaffold(
     modifier = modifier,
+    snackbarHostState = snackbarHostState,
     onBackPressed = authState::navigateBack,
     hasLogo = false,
     title = stringResource(R.string.forgot_password),

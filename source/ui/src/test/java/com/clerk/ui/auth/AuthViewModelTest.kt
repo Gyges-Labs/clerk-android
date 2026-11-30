@@ -81,7 +81,10 @@ class AuthViewModelTest {
       )
 
       assertEquals(AuthStartViewModel.AuthState.Loading, awaitItem())
-      assertEquals(AuthStartViewModel.AuthState.Error("Invalid email"), awaitItem())
+      assertEquals(
+        AuthStartViewModel.AuthState.Error("Invalid email", code = "form_param_format_invalid"),
+        awaitItem(),
+      )
     }
 
     coVerify(exactly = 1) { auth.signIn(any()) }
@@ -208,7 +211,9 @@ class AuthViewModelTest {
       auth.signInWithPasskey(preferImmediatelyAvailableCredentials = true)
     } returns
       ClerkResult.apiFailure(
-        ClerkErrorResponse(errors = listOf(ClerkError(longMessage = "Passkey failed")))
+        ClerkErrorResponse(
+          errors = listOf(ClerkError(code = "too_many_requests", longMessage = "Passkey failed"))
+        )
       )
 
     viewModel.state.test {
@@ -216,7 +221,10 @@ class AuthViewModelTest {
 
       viewModel.startAutomaticPasskeySignIn()
 
-      assertEquals(AuthStartViewModel.AuthState.Error("Passkey failed"), awaitItem())
+      assertEquals(
+        AuthStartViewModel.AuthState.Error(message = "Passkey failed", code = "too_many_requests"),
+        awaitItem(),
+      )
     }
   }
 
@@ -332,6 +340,28 @@ class AuthViewModelTest {
 
     assertEquals(AuthStartViewModel.AuthState.OAuthState.Error(null), viewModel.state.value)
     verify(exactly = 1) { ClerkLog.e(match { it.startsWith("OAuth provider") }) }
+  }
+
+  @Test
+  fun googleOneTapPreservesTheServerCodeForLocalization() = runTest {
+    every { Clerk.isGoogleOneTapEnabled } returns true
+    coEvery { auth.signInWithGoogleOneTap(any()) } returns
+      ClerkResult.apiFailure(
+        ClerkErrorResponse(
+          listOf(ClerkError(code = "too_many_requests", longMessage = "Try again later."))
+        )
+      )
+
+    viewModel.authenticateWithSocialProvider(OAuthProvider.GOOGLE)
+    testDispatcher.scheduler.advanceUntilIdle()
+
+    assertEquals(
+      AuthStartViewModel.AuthState.OAuthState.Error(
+        message = "Try again later.",
+        code = "too_many_requests",
+      ),
+      viewModel.state.value,
+    )
   }
 
   @Test

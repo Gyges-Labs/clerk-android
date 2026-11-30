@@ -7,6 +7,8 @@ import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.ui.auth.isBiometricCredentialCancellation
+import com.clerk.ui.core.error.clerkErrorCode
+import com.clerk.ui.core.error.clerkErrorParamName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,7 +43,11 @@ internal class BiometricCredentialEnrollmentViewModel : ViewModel() {
               if (failure.isBiometricCredentialCancellation) {
                 State.Idle
               } else {
-                State.Error(failure.errorMessage)
+                State.Error(
+                  failure.errorMessage,
+                  failure.clerkErrorCode,
+                  failure.clerkErrorParamName,
+                )
               }
           }
         }
@@ -59,6 +65,16 @@ internal class BiometricCredentialEnrollmentViewModel : ViewModel() {
 
     data object Enrolled : State
 
-    data class Error(val message: String?) : State
+    /**
+     * @property message The message the SDK or API produced, in the API's language.
+     * @property code The API's stable error code, kept untranslated so the display boundary can
+     *   resolve localized copy for it.
+     * @property paramName The form field the failure belongs to, when the API names one.
+     */
+    data class Error(
+      val message: String? = null,
+      val code: String? = null,
+      val paramName: String? = null,
+    ) : State
   }
 }

@@ -5,8 +5,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import com.clerk.ui.core.dimens.dp0
-import com.clerk.ui.core.dimens.dp1
 import com.clerk.ui.core.dimens.dp32
 import com.clerk.ui.core.dimens.dp48
 import com.clerk.ui.theme.ClerkMaterialTheme
@@ -17,9 +15,6 @@ internal data class ButtonStyleTokens(
   val foreground: Color,
   val height: Dp,
   val backgroundColor: Color,
-  val borderWidth: Dp,
-  val borderColor: Color,
-  val hasShadow: Boolean,
 )
 
 @Composable
@@ -39,27 +34,6 @@ internal fun buildButtonTokens(
       ClerkButtonConfiguration.Size.Large -> dp48
     }
 
-  val hasShadow =
-    when (config.emphasis) {
-      ClerkButtonConfiguration.Emphasis.None -> false
-      ClerkButtonConfiguration.Emphasis.Low -> !isPressed
-      ClerkButtonConfiguration.Emphasis.High -> !isPressed
-    }
-
-  val borderWidth =
-    when (config.emphasis) {
-      ClerkButtonConfiguration.Emphasis.None -> dp0
-      ClerkButtonConfiguration.Emphasis.Low,
-      ClerkButtonConfiguration.Emphasis.High -> dp1
-    }
-
-  val borderColor =
-    when (config.emphasis) {
-      ClerkButtonConfiguration.Emphasis.None -> Color.Transparent
-      ClerkButtonConfiguration.Emphasis.Low,
-      ClerkButtonConfiguration.Emphasis.High -> ClerkMaterialTheme.computedColors.buttonBorder
-    }
-
   val foreground = generateForeground(config, isPressed)
   val background = config.backgroundColorOverride ?: generateBackground(config, isPressed)
 
@@ -68,9 +42,6 @@ internal fun buildButtonTokens(
     foreground = foreground,
     height = height,
     backgroundColor = background,
-    borderWidth = borderWidth,
-    borderColor = borderColor,
-    hasShadow = hasShadow,
   )
 }
 

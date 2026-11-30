@@ -74,6 +74,8 @@ import com.clerk.ui.core.header.HeaderType
 import com.clerk.ui.core.input.ClerkTextField
 import com.clerk.ui.core.spacers.Spacers
 import com.clerk.ui.theme.ClerkMaterialTheme
+import com.clerk.ui.theme.LocalClerkUiStyle
+import com.clerk.ui.theme.clerkButtonShape
 import kotlinx.coroutines.launch
 
 @Composable
@@ -163,7 +165,7 @@ private fun AuthScaffoldContent(
     modifier =
       Modifier.fillMaxWidth()
         .padding(innerPadding)
-        .padding(horizontal = dp18)
+        .padding(horizontal = LocalClerkUiStyle.current.contentPadding ?: dp18)
         .background(ClerkMaterialTheme.colors.background),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
@@ -182,8 +184,7 @@ private fun AuthScaffoldContent(
     }
     Spacer(modifier = Modifier.height(config.spacingAfterIdentifier))
     content()
-    Spacers.Vertical.Spacer32()
-    SecuredByClerkView()
+    SecuredByClerkView(modifier = Modifier.padding(top = dp32))
   }
 }
 
@@ -222,7 +223,7 @@ private fun AuthIdentifierView(identifier: String, editable: Boolean, onClick: (
     val tokens = buildButtonTokens(config = configuration, isPressed = false)
     Surface(
       modifier = Modifier.defaultMinSize(minWidth = 120.dp).height(tokens.height),
-      shape = ClerkMaterialTheme.shape,
+      shape = clerkButtonShape,
       color = tokens.backgroundColor,
       border = BorderStroke(dp1, ClerkMaterialTheme.colors.shadow.copy(alpha = 0.08f)),
     ) {

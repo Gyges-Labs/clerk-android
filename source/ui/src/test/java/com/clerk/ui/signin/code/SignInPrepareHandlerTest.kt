@@ -67,7 +67,7 @@ class SignInPrepareHandlerTest {
       mockSignIn,
       factor,
       isSecondFactor = true,
-      onError = { capturedMessage = it },
+      onError = { capturedMessage = it.message },
     )
 
     coVerify { mockSignIn.sendMfaEmailCode(emailAddressId = "email_123") }
@@ -94,7 +94,7 @@ class SignInPrepareHandlerTest {
       mockSignIn,
       factor,
       isSecondFactor = true,
-      onError = { capturedMessage = it },
+      onError = { capturedMessage = it.message },
     )
 
     coVerify { mockSignIn.sendMfaPhoneCode(phoneNumberId = "phone_789") }
@@ -121,7 +121,7 @@ class SignInPrepareHandlerTest {
       mockSignIn,
       factor,
       isSecondFactor = false,
-      onError = { capturedMessage = it },
+      onError = { capturedMessage = it.message },
     )
 
     assertEquals("Long message", capturedMessage)
@@ -146,7 +146,7 @@ class SignInPrepareHandlerTest {
       mockSignIn,
       factor,
       isSecondFactor = false,
-      onError = { capturedMessage = it },
+      onError = { capturedMessage = it.message },
     )
 
     assertEquals("Error occurred with unknown message.", capturedMessage)
@@ -167,7 +167,11 @@ class SignInPrepareHandlerTest {
     } returns failureResult
 
     var capturedMessage: String? = null
-    handler.prepareForResetPasswordWithPhone(mockSignIn, factor, onError = { capturedMessage = it })
+    handler.prepareForResetPasswordWithPhone(
+      mockSignIn,
+      factor,
+      onError = { capturedMessage = it.message },
+    )
 
     assertEquals("Short", capturedMessage)
   }
@@ -187,7 +191,11 @@ class SignInPrepareHandlerTest {
     } returns failureResult
 
     var capturedMessage: String? = null
-    handler.prepareForResetWithEmailCode(mockSignIn, factor, onError = { capturedMessage = it })
+    handler.prepareForResetWithEmailCode(
+      mockSignIn,
+      factor,
+      onError = { capturedMessage = it.message },
+    )
 
     assertEquals("Long fail", capturedMessage)
   }
@@ -234,7 +242,7 @@ class SignInPrepareHandlerTest {
       inProgressSignIn = mockSignIn,
       factor = factor,
       isSecondFactor = false,
-      onError = { capturedMessage = it },
+      onError = { capturedMessage = it.message },
     )
 
     coVerify(exactly = 0) { mockSignIn.sendEmailCode(any()) }
@@ -251,7 +259,7 @@ class SignInPrepareHandlerTest {
       inProgressSignIn = mockSignIn,
       factor = factor,
       isSecondFactor = true,
-      onError = { capturedMessage = it },
+      onError = { capturedMessage = it.message },
     )
 
     coVerify(exactly = 0) { mockSignIn.sendMfaEmailCode(emailAddressId = any()) }

@@ -135,7 +135,10 @@ class SignUpCodeViewModelTest {
 
       assertEquals(VerificationUiState.Idle, viewModel.verificationState.value)
       assertEquals(
-        AuthenticationViewState.Error("Too many requests, try again later"),
+        AuthenticationViewState.Error(
+          "Too many requests, try again later",
+          code = "too_many_requests",
+        ),
         viewModel.state.value,
       )
     }

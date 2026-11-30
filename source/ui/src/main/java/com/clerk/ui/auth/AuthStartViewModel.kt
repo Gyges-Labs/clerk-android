@@ -9,6 +9,7 @@ import com.clerk.api.credentials.resolvedCredentialFlowMessage
 import com.clerk.api.credentials.shouldFallbackToOAuthFromGoogleOneTap
 import com.clerk.api.credentials.shouldSuppressAutomaticCredentialFlowError
 import com.clerk.api.credentials.shouldSuppressCredentialFlowError
+import com.clerk.api.network.model.error.ClerkErrorResponse
 import com.clerk.api.network.serialization.ClerkResult
 import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
@@ -19,6 +20,8 @@ import com.clerk.api.signin.startingFirstFactor
 import com.clerk.api.signup.SignUp
 import com.clerk.api.sso.OAuthProvider
 import com.clerk.api.sso.OAuthResult
+import com.clerk.ui.core.error.clerkErrorCode
+import com.clerk.ui.core.error.clerkErrorParamName
 import com.clerk.ui.core.extensions.isEmailAddress
 import com.clerk.ui.core.log.ClerkLog
 import kotlin.coroutines.cancellation.CancellationException
@@ -114,7 +117,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
                 "Automatic passkey sign-in failed: ${result.resolvedCredentialFlowMessage}"
               )
               withContext(Dispatchers.Main) {
-                _state.value = AuthState.Error(result.resolvedCredentialFlowMessage)
+                _state.value = result.toAuthStateError(result.resolvedCredentialFlowMessage)
               }
             }
           }
@@ -175,7 +178,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
               if (failure.isBiometricCredentialCancellation) {
                 AuthState.Idle
               } else {
-                AuthState.Error(failure.errorMessage)
+                failure.toAuthStateError()
               }
           }
         }
@@ -241,7 +244,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
           if (shouldSignUp) {
             signUp(isPhoneNumberFieldActive, identifier, phoneNumber, unsafeMetadata)
           } else {
-            _state.value = AuthState.Error(it.errorMessage)
+            _state.value = it.toAuthStateError()
           }
         }
     }
@@ -270,7 +273,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
           }
         }
         .onFailure {
-          withContext(Dispatchers.Main) { _state.value = AuthState.Error(it.errorMessage) }
+          withContext(Dispatchers.Main) { _state.value = it.toAuthStateError() }
         }
     }
   }
@@ -326,7 +329,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
                   startOAuthWithSignUp = startOAuthWithSignUp,
                   unsafeMetadata = unsafeMetadata,
                 )
-              else -> _state.value = AuthState.OAuthState.Error(it.resolvedCredentialFlowMessage)
+              else -> _state.value = it.toOAuthStateError(it.resolvedCredentialFlowMessage)
             }
           }
         }
@@ -366,7 +369,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
             if (it.isSSOCancellation) {
               AuthState.Idle
             } else {
-              AuthState.OAuthState.Error(it.errorMessage)
+              it.toOAuthStateError()
             }
         }
     }
@@ -407,7 +410,7 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
             if (failure.isSSOCancellation) {
               AuthState.Idle
             } else {
-              AuthState.Error(failure.errorMessage)
+              failure.toAuthStateError()
             }
         }
       }
@@ -428,7 +431,11 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
       data object Loading : BiometricCredentialState
     }
 
-    data class Error(val message: String?) : AuthState
+    data class Error(
+      val message: String? = null,
+      val code: String? = null,
+      val paramName: String? = null,
+    ) : AuthState
 
     sealed interface OAuthState : AuthState {
       data object Loading : OAuthState
@@ -437,10 +444,24 @@ internal class AuthStartViewModel(private val ioDispatcher: CoroutineDispatcher 
 
       data class SignUpSuccess(val signUp: SignUp) : AuthState
 
-      data class Error(val message: String?) : AuthState
+      data class Error(
+        val message: String? = null,
+        val code: String? = null,
+        val paramName: String? = null,
+      ) : AuthState
     }
   }
 }
+
+/** Keeps the API's error code alongside its message so the view can localize the code. */
+private fun ClerkResult.Failure<ClerkErrorResponse>.toAuthStateError(
+  message: String = errorMessage
+) = AuthStartViewModel.AuthState.Error(message, clerkErrorCode, clerkErrorParamName)
+
+/** [toAuthStateError] for the OAuth branch, which carries its own error state. */
+private fun ClerkResult.Failure<ClerkErrorResponse>.toOAuthStateError(
+  message: String = errorMessage
+) = AuthStartViewModel.AuthState.OAuthState.Error(message, clerkErrorCode, clerkErrorParamName)
 
 private fun SignIn.requiresEnterpriseSSO(): Boolean =
   startingFirstFactor?.strategyType == Strategy.EnterpriseSso

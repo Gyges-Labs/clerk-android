@@ -215,12 +215,12 @@ private fun TrailingIcon(
 @Composable
 private fun getTextFieldColors(): TextFieldColors =
   OutlinedTextFieldDefaults.colors(
-    focusedBorderColor = ClerkMaterialTheme.colors.primary,
+    focusedBorderColor = ClerkMaterialTheme.colors.ring,
     focusedLabelColor = ClerkMaterialTheme.colors.primary,
     unfocusedBorderColor = ClerkMaterialTheme.computedColors.inputBorder,
-    unfocusedTextColor = ClerkMaterialTheme.colors.foreground,
-    unfocusedContainerColor = ClerkMaterialTheme.colors.background,
-    focusedContainerColor = ClerkMaterialTheme.colors.background,
+    unfocusedTextColor = ClerkMaterialTheme.colors.inputForeground,
+    unfocusedContainerColor = ClerkMaterialTheme.colors.input,
+    focusedContainerColor = ClerkMaterialTheme.colors.input,
     errorBorderColor = ClerkMaterialTheme.colors.danger,
     errorSupportingTextColor = ClerkMaterialTheme.colors.danger,
   )

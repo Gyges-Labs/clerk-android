@@ -33,6 +33,16 @@ android {
   lint { baseline = file("lint-baseline.xml") }
 }
 
+androidComponents {
+  onVariants { variant ->
+    val copyLicense =
+      tasks.register<Sync>(variant.computeTaskName("copy", "ClerkUiLicense")) {
+        from(rootProject.layout.projectDirectory.file("LICENSE")) { into("clerk-android-ui") }
+      }
+    variant.sources.assets?.addGeneratedSourceDirectory(copyLicense) { it.destinationDirectory }
+  }
+}
+
 kotlin { explicitApi() }
 
 tasks.withType<Test>().configureEach {
@@ -50,7 +60,11 @@ tasks
   .configureEach { enabled = false }
 
 mavenPublishing {
-  coordinates("com.clerk", "clerk-android-ui", property("CLERK_UI_VERSION") as String)
+  coordinates(
+    providers.gradleProperty("forkGroup").getOrElse("com.clerk"),
+    "clerk-android-ui",
+    providers.gradleProperty("forkVersion").getOrElse(property("CLERK_UI_VERSION") as String),
+  )
   publishToMavenCentral()
   if (providers.gradleProperty("RELEASE_SIGNING_ENABLED").orNull != "false") {
     signAllPublications()
@@ -63,8 +77,10 @@ mavenPublishing {
     licenses {
       license {
         name.set("MIT License")
-        url.set("https://github.com/clerk/clerk-android/blob/main/LICENSE")
-        distribution.set("https://github.com/clerk/clerk-android/blob/main/LICENSE")
+        url.set(
+          "https://github.com/Gyges-Labs/clerk-android/blob/0c00b26e913f8ba258f53dc55f71b41b9c78f436/LICENSE"
+        )
+        distribution.set("repo")
       }
     }
     developers {

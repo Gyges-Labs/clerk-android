@@ -3,6 +3,8 @@ package com.clerk.ui.signin.passkey
 import app.cash.turbine.test
 import com.clerk.api.Clerk
 import com.clerk.api.auth.Auth
+import com.clerk.api.network.model.error.ClerkErrorResponse
+import com.clerk.api.network.model.error.Error
 import com.clerk.api.network.serialization.ClerkResult
 import com.clerk.api.signin.SignIn
 import com.clerk.ui.auth.AuthenticationViewState
@@ -65,6 +67,24 @@ class PasskeyViewModelTest {
         AuthenticationViewState.Error(
           "Authentication requires an active screen. Try again from the app."
         ),
+        awaitItem(),
+      )
+    }
+  }
+
+  @Test
+  fun authenticate_preserves_the_server_error_code_and_fallback() = runTest {
+    val error = Error(code = "too_many_requests", message = "Try again later.")
+    coEvery { auth.signInWithPasskey() } returns
+      ClerkResult.apiFailure(ClerkErrorResponse(listOf(error)))
+
+    val viewModel = PasskeyViewModel()
+    viewModel.state.test {
+      assertEquals(AuthenticationViewState.Idle, awaitItem())
+      viewModel.authenticate()
+      assertEquals(AuthenticationViewState.Loading, awaitItem())
+      assertEquals(
+        AuthenticationViewState.Error(message = "Try again later.", code = "too_many_requests"),
         awaitItem(),
       )
     }

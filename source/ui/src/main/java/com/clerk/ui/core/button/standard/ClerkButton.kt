@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,6 +42,7 @@ import com.clerk.ui.core.dimens.dp2
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.dimens.dp6
 import com.clerk.ui.theme.ClerkMaterialTheme
+import com.clerk.ui.theme.clerkButtonShape
 
 /**
  * A custom button component styled according to Clerk's design system.
@@ -155,15 +155,16 @@ private fun ClerkButtonImpl(
     val tokens =
       buildButtonTokens(config = configuration, isPressed = clerkButtonState.isPressedCombined)
 
+    val buttonShape = clerkButtonShape
     val surfaceModifier =
       Modifier.height(tokens.height)
         .then(modifier)
-        .clip(ClerkMaterialTheme.shape)
+        .clip(buttonShape)
         .alpha(if (clerkButtonState.isEnabled) 1f else DISABLED_ALPHA)
 
     Button(
       modifier = surfaceModifier,
-      shape = ClerkMaterialTheme.shape,
+      shape = buttonShape,
       enabled = clerkButtonState.isEnabled,
       interactionSource = interactionSource,
       contentPadding = paddingValues,
