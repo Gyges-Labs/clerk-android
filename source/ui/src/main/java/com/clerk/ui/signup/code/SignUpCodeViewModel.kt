@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clerk.api.Clerk
 import com.clerk.api.auth.types.VerificationType
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signup.isEmailLinkVerificationSupported
@@ -15,6 +14,7 @@ import com.clerk.ui.auth.AuthenticationViewState
 import com.clerk.ui.auth.VerificationUiState
 import com.clerk.ui.auth.guardSignUp
 import com.clerk.ui.auth.reportFailedCodeAttempt
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -39,7 +39,7 @@ internal class SignUpCodeViewModel : ViewModel() {
           is SignUpCodeField.Email -> signUp.sendEmailCode()
           is SignUpCodeField.Phone -> signUp.sendPhoneCode()
         }
-      codeSent.onFailure { _state.value = AuthenticationViewState.Error(it.errorMessage) }
+      codeSent.onFailure { _state.value = it.toAuthError() }
     }
   }
 

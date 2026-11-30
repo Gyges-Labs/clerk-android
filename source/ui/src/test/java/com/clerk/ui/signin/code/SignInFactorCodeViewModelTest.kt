@@ -328,7 +328,10 @@ class SignInFactorCodeViewModelTest {
 
       assertEquals(AuthenticationViewState.Loading, awaitItem())
       assertEquals(
-        AuthenticationViewState.Error("Too many requests, try again later"),
+        AuthenticationViewState.Error(
+          "Too many requests, try again later",
+          code = "too_many_requests",
+        ),
         awaitItem(),
       )
     }

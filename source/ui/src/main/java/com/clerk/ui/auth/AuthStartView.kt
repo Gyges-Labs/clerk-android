@@ -47,6 +47,7 @@ import com.clerk.ui.core.composition.LocalAuthState
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.dimens.dp8
 import com.clerk.ui.core.divider.TextDivider
+import com.clerk.ui.core.error.localizedErrorMessage
 import com.clerk.ui.core.extensions.isEmailAddress
 import com.clerk.ui.core.input.ClerkPhoneNumberFieldImpl
 import com.clerk.ui.core.input.ClerkTextField
@@ -216,7 +217,18 @@ internal fun AuthStartViewImpl(
     Clerk.applicationName?.let { stringResource(R.string.app_uses_biometrics_to_sign_you_in, it) }
       ?: stringResource(R.string.use_biometrics_to_sign_in)
 
-  LaunchedEffect(state) {
+  // Resolved here rather than in the effect below: the error states carry the API's code, and
+  // turning that into copy is a resource lookup, which only composition can do.
+  val errorMessage =
+    when (val s = state) {
+      is AuthStartViewModel.AuthState.Error ->
+        localizedErrorMessage(s.message, s.code, s.paramName, generic)
+      is AuthStartViewModel.AuthState.OAuthState.Error ->
+        localizedErrorMessage(s.message, s.code, s.paramName, generic)
+      else -> generic
+    }
+
+  LaunchedEffect(state, errorMessage) {
     when (val s = state) {
       is AuthStartViewModel.AuthState.Success.SignInSuccess -> {
         authState.setToStepForStatus(s.signIn, onAuthComplete = onAuthComplete)
@@ -233,11 +245,11 @@ internal fun AuthStartViewImpl(
         authState.setToStepForStatus(s.signUp, onAuthComplete = onAuthComplete)
       }
       is AuthStartViewModel.AuthState.Error -> {
-        snackbarHostState.showSnackbar(s.message ?: generic)
+        snackbarHostState.showSnackbar(errorMessage)
         authStartViewModel.resetState()
       }
       is AuthStartViewModel.AuthState.OAuthState.Error -> {
-        snackbarHostState.showSnackbar(s.message ?: generic)
+        snackbarHostState.showSnackbar(errorMessage)
         authStartViewModel.resetState()
       }
       else -> Unit

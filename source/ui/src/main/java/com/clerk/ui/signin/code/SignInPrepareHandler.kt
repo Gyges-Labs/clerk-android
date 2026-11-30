@@ -12,6 +12,8 @@ import com.clerk.api.signin.sendMfaPhoneCode
 import com.clerk.api.signin.sendPhoneCode
 import com.clerk.api.signin.sendResetPasswordEmailCode
 import com.clerk.api.signin.sendResetPasswordPhoneCode
+import com.clerk.ui.auth.AuthenticationViewState
+import com.clerk.ui.core.error.toAuthError
 import com.clerk.ui.core.log.ClerkLog
 
 internal class SignInPrepareHandler {
@@ -19,7 +21,7 @@ internal class SignInPrepareHandler {
   internal suspend fun prepareForResetWithEmailCode(
     inProgressSignIn: SignIn,
     factor: Factor,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val emailAddressId = factor.emailAddressId
     if (emailAddressId == null) {
@@ -29,14 +31,14 @@ internal class SignInPrepareHandler {
 
     inProgressSignIn.sendResetPasswordEmailCode(emailAddressId = emailAddressId).onFailure {
       ClerkLog.e("Error preparing for reset password with email code: $it")
-      onError(it.errorMessage)
+      onError(it.toAuthError())
     }
   }
 
   internal suspend fun prepareForResetPasswordWithPhone(
     inProgressSignIn: SignIn,
     factor: Factor,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val phoneNumberId = factor.phoneNumberId
     if (phoneNumberId == null) {
@@ -45,7 +47,7 @@ internal class SignInPrepareHandler {
     }
 
     inProgressSignIn.sendResetPasswordPhoneCode(phoneNumberId = phoneNumberId).onFailure {
-      onError(it.errorMessage)
+      onError(it.toAuthError())
       ClerkLog.e("Error preparing for reset password with phone code: $it")
     }
   }
@@ -54,7 +56,7 @@ internal class SignInPrepareHandler {
     inProgressSignIn: SignIn,
     factor: Factor,
     isSecondFactor: Boolean,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val phoneNumberId = factor.phoneNumberId
     if (phoneNumberId == null) {
@@ -73,7 +75,7 @@ internal class SignInPrepareHandler {
     inProgressSignIn: SignIn,
     factor: Factor,
     isSecondFactor: Boolean,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val emailAddressId = factor.emailAddressId
     if (emailAddressId == null) {
@@ -91,7 +93,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareSecondFactorPhoneCode(
     inProgressSignIn: SignIn,
     phoneNumberId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -100,13 +102,13 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for phone code: strategy no longer supported for second factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error("Selected sign-in method is no longer available."))
     } else {
       inProgressSignIn
         .sendMfaPhoneCode(phoneNumberId = phoneNumberId)
         .onSuccess { ClerkLog.v("Successfully prepared second factor for phone code") }
         .onFailure {
-          onError(it.errorMessage)
+          onError(it.toAuthError())
           ClerkLog.e("Error preparing second factor for phone code: $it")
         }
     }
@@ -115,7 +117,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareFirstFactorPhoneCode(
     inProgressSignIn: SignIn,
     phoneNumberId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -124,10 +126,10 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for phone code: strategy no longer supported for first factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error("Selected sign-in method is no longer available."))
     } else {
       inProgressSignIn.sendPhoneCode(phoneNumberId = phoneNumberId).onFailure {
-        onError(it.errorMessage)
+        onError(it.toAuthError())
         ClerkLog.e("Error preparing for phone code: $it")
       }
     }
@@ -136,7 +138,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareSecondFactorEmailCode(
     inProgressSignIn: SignIn,
     emailAddressId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -145,13 +147,13 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for email code: strategy no longer supported for second factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error("Selected sign-in method is no longer available."))
     } else {
       inProgressSignIn
         .sendMfaEmailCode(emailAddressId = emailAddressId)
         .onSuccess { ClerkLog.v("Successfully prepared second factor for email code") }
         .onFailure {
-          onError(it.errorMessage)
+          onError(it.toAuthError())
           ClerkLog.e("Error preparing second factor for email code: $it")
         }
     }
@@ -160,7 +162,7 @@ internal class SignInPrepareHandler {
   private suspend fun prepareFirstFactorEmailCode(
     inProgressSignIn: SignIn,
     emailAddressId: String,
-    onError: (String) -> Unit,
+    onError: (AuthenticationViewState.Error) -> Unit,
   ) {
     val isSupported =
       isFactorStrategySupported(
@@ -169,13 +171,13 @@ internal class SignInPrepareHandler {
       )
     if (!isSupported) {
       ClerkLog.e("Error preparing for email code: strategy no longer supported for first factor")
-      onError("Selected sign-in method is no longer available.")
+      onError(AuthenticationViewState.Error("Selected sign-in method is no longer available."))
     } else {
       inProgressSignIn
         .sendEmailCode(emailAddressId = emailAddressId)
         .onSuccess { ClerkLog.v("Successfully prepared for email code: $it") }
         .onFailure {
-          onError(it.errorMessage)
+          onError(it.toAuthError())
           ClerkLog.e("Error preparing for email code: ${it.errorMessage}")
         }
     }

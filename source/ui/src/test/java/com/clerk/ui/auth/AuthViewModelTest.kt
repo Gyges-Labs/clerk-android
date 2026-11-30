@@ -81,7 +81,10 @@ class AuthViewModelTest {
       )
 
       assertEquals(AuthStartViewModel.AuthState.Loading, awaitItem())
-      assertEquals(AuthStartViewModel.AuthState.Error("Invalid email"), awaitItem())
+      assertEquals(
+        AuthStartViewModel.AuthState.Error("Invalid email", code = "form_param_format_invalid"),
+        awaitItem(),
+      )
     }
 
     coVerify(exactly = 1) { auth.signIn(any()) }

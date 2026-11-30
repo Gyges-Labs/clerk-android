@@ -26,6 +26,7 @@ import com.clerk.ui.core.button.standard.ClerkTextButton
 import com.clerk.ui.core.composition.LocalAuthState
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.dimens.dp64
+import com.clerk.ui.core.error.localizedErrorMessage
 import com.clerk.ui.core.scaffold.ClerkThemedAuthScaffold
 import com.clerk.ui.theme.ClerkMaterialTheme
 
@@ -44,14 +45,21 @@ internal fun BiometricCredentialEnrollmentView(
     authState.handleSessionTaskCompletion(Clerk.session, onAuthComplete)
   }
 
-  LaunchedEffect(state) {
+  // Resolved here rather than in the effect below: the error state carries the API's code, and
+  // turning that into copy is a resource lookup, which only composition can do.
+  val errorState = state as? BiometricCredentialEnrollmentViewModel.State.Error
+  val errorMessage =
+    if (errorState == null) generic
+    else localizedErrorMessage(errorState.message, errorState.code, errorState.paramName, generic)
+
+  LaunchedEffect(state, errorMessage) {
     when (val s = state) {
       is BiometricCredentialEnrollmentViewModel.State.Enrolled -> {
         viewModel.resetState()
         continueAfterEnrollmentPrompt()
       }
       is BiometricCredentialEnrollmentViewModel.State.Error -> {
-        snackbarHostState.showSnackbar(s.message ?: generic)
+        snackbarHostState.showSnackbar(errorMessage)
         viewModel.resetState()
       }
       else -> Unit

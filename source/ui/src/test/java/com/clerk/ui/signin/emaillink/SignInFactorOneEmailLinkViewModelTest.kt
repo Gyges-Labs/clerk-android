@@ -71,7 +71,7 @@ class SignInFactorOneEmailLinkViewModelTest {
     advanceUntilIdle()
 
     assertEquals(
-      AuthenticationViewState.Error("Too many requests, retry later"),
+      AuthenticationViewState.Error("Too many requests, retry later", code = "too_many_requests"),
       viewModel.state.value,
     )
   }

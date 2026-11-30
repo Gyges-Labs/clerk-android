@@ -53,7 +53,7 @@ internal class SignInFactorCodeViewModel(
         when (factor.strategyType) {
           Strategy.EmailCode -> {
             prepareHandler.prepareForEmailCode(inProgressSignIn, factor, isSecondFactor) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
           }
           Strategy.PhoneCode ->
@@ -62,17 +62,17 @@ internal class SignInFactorCodeViewModel(
               factor = factor,
               isSecondFactor = isSecondFactor,
             ) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
 
           Strategy.ResetPasswordPhoneCode ->
             prepareHandler.prepareForResetPasswordWithPhone(inProgressSignIn, factor) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
 
           Strategy.ResetPasswordEmailCode ->
             prepareHandler.prepareForResetWithEmailCode(inProgressSignIn, factor) {
-              _state.value = AuthenticationViewState.Error(it)
+              _state.value = it
             }
 
           Strategy.Totp -> Unit

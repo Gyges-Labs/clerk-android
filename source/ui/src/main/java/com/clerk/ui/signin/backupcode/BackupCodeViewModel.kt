@@ -4,11 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clerk.api.Clerk
 import com.clerk.api.auth.types.MfaType
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.network.serialization.onFailure
 import com.clerk.api.network.serialization.onSuccess
 import com.clerk.api.signin.verifyMfaCode
 import com.clerk.ui.auth.AuthenticationViewState
+import com.clerk.ui.core.error.toAuthError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -28,7 +28,7 @@ internal class BackupCodeViewModel : ViewModel() {
       inProgressSignIn
         .verifyMfaCode(backupCode, MfaType.BACKUP_CODE)
         .onSuccess { _state.value = AuthenticationViewState.Success.SignIn(it) }
-        .onFailure { _state.value = AuthenticationViewState.Error(it.errorMessage) }
+        .onFailure { _state.value = it.toAuthError() }
     }
   }
 

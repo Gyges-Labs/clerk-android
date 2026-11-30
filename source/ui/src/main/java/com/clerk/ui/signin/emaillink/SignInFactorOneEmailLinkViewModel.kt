@@ -84,7 +84,8 @@ constructor(
               _state.value = AuthenticationViewState.Idle
             }
             .onFailure { failure ->
-              _state.value = AuthenticationViewState.Error(failure.error?.message)
+              _state.value =
+                AuthenticationViewState.Error(failure.error?.message, failure.error?.reasonCode)
             }
         } finally {
           sendsInFlight--

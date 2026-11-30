@@ -3,11 +3,11 @@ package com.clerk.ui.auth
 import com.clerk.api.Clerk
 import com.clerk.api.network.model.error.ClerkErrorResponse
 import com.clerk.api.network.serialization.ClerkResult
-import com.clerk.api.network.serialization.errorMessage
 import com.clerk.api.session.Session
 import com.clerk.api.signin.SignIn
 import com.clerk.api.signup.SignUp
 import com.clerk.api.sso.SSOCancellationException
+import com.clerk.ui.core.error.toAuthError
 import com.clerk.ui.signin.code.VerificationState
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -30,7 +30,19 @@ internal sealed interface AuthenticationViewState {
     data class SessionTaskComplete(val session: Session?) : Success
   }
 
-  data class Error(val message: String?) : AuthenticationViewState
+  /**
+   * Indicates that the operation failed.
+   *
+   * @property message The message the SDK or API produced, in the API's language.
+   * @property code The API's stable error code, kept untranslated so the display boundary can
+   *   resolve localized copy for it. `null` when the failure carries no code.
+   * @property paramName The form field the failure belongs to, when the API names one.
+   */
+  data class Error(
+    val message: String? = null,
+    val code: String? = null,
+    val paramName: String? = null,
+  ) : AuthenticationViewState
 }
 
 internal val ClerkResult.Failure<*>.isSSOCancellation: Boolean
@@ -67,7 +79,7 @@ internal fun reportFailedCodeAttempt(
     state.value = AuthenticationViewState.Idle
   } else {
     verificationState.value = VerificationUiState.Idle
-    state.value = AuthenticationViewState.Error(failure.errorMessage)
+    state.value = failure.toAuthError()
   }
 }
 

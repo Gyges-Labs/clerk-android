@@ -36,6 +36,7 @@ import com.clerk.ui.core.button.standard.ClerkButtonDefaults
 import com.clerk.ui.core.composition.LocalAuthState
 import com.clerk.ui.core.dimens.dp24
 import com.clerk.ui.core.divider.TextDivider
+import com.clerk.ui.core.error.localizedErrorMessage
 import com.clerk.ui.core.scaffold.ClerkThemedAuthScaffold
 import com.clerk.ui.core.spacers.Spacers
 import com.clerk.ui.theme.ClerkMaterialTheme
@@ -89,10 +90,21 @@ private fun SignInFactorOneForgotPasswordViewImpl(
   val state by viewModel.state.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
 
-  LaunchedEffect(state, defaultErrorMessage) {
+  val errorState = state as? ResetPasswordViewState.Error
+  val errorMessage =
+    if (errorState == null) defaultErrorMessage
+    else
+      localizedErrorMessage(
+        message = errorState.message,
+        code = errorState.code,
+        paramName = errorState.paramName,
+        fallback = defaultErrorMessage,
+      )
+
+  LaunchedEffect(state, errorMessage) {
     when (val s = state) {
       is ResetPasswordViewState.Error -> {
-        snackbarHostState.showSnackbar(s.message ?: defaultErrorMessage)
+        snackbarHostState.showSnackbar(errorMessage)
         viewModel.resetState()
       }
       ResetPasswordViewState.NotStarted -> {
