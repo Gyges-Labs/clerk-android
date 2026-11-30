@@ -70,6 +70,11 @@ class ClerkErrorResourcesTest {
     val english = resourcesFor("en")
     for (language in languages) {
       val localized = resourcesFor(language)
+      assertNotEquals(
+        "$language gives the same instruction for password sign-in and setup",
+        localized.getString(R.string.clerk_error_form_password_pwned),
+        localized.getString(R.string.clerk_error_form_password_pwned__sign_in),
+      )
       for ((name, id) in ids) {
         val text = localized.getString(id)
         assertTrue("$language/$name is empty", text.isNotBlank())

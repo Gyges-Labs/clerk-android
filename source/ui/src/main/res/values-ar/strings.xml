@@ -341,7 +341,7 @@
     <string name="clerk_error_form_password_not_strong_enough">كلمة المرور ليست قوية</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">كلمة المرور أو عنوان البريد الإلكتروني غير صحيح. حاول مرة أخرى أو استخدم طريقة أخرى.</string>
     <string name="clerk_error_form_password_pwned">لا يمكن أستعمال كلمة السر هذه لانها غير أمنة, الرجاء اختيار كلمة مرور أخرى</string>
-    <string name="clerk_error_form_password_pwned__sign_in">لا يمكن أستعمال كلمة السر هذه لانها غير أمنة, الرجاء اختيار كلمة مرور أخرى</string>
+    <string name="clerk_error_form_password_pwned__sign_in">تسرّبت كلمة المرور هذه ولا يمكن استخدامها لتسجيل الدخول. أعد تعيين كلمة المرور.</string>
     <string name="clerk_error_form_password_size_in_bytes_exceeded">تجاوزت كلمة المرور الحد الأقصى للحروف المدخلة, الرجاء أدخال كلمة مرور أقصر أو حذف بعض الأحرف الخاصة</string>
     <string name="clerk_error_form_password_untrusted__sign_in">لحماية حسابك، سجّل الدخول بطريقة أخرى. سيُطلب منك بعد ذلك إعادة تعيين كلمة المرور.</string>
     <string name="clerk_error_form_password_validation_failed">كلمة مرور خاطئة</string>

@@ -341,9 +341,9 @@
     <string name="clerk_error_form_password_not_strong_enough">Ο κωδικός πρόσβασής σας δεν είναι αρκετά ισχυρός.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Ο κωδικός πρόσβασης ή η διεύθυνση email είναι λανθασμένη. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο.</string>
     <string name="clerk_error_form_password_pwned">Αυτός ο κωδικός πρόσβασης έχει διαρρεύσει online στο παρελθόν και δεν μπορεί να χρησιμοποιηθεί. Δοκιμάστε έναν άλλο κωδικό πρόσβασης αντί για αυτόν.</string>
-    <string name="clerk_error_form_password_pwned__sign_in">Αυτός ο κωδικός πρόσβασης εντοπίστηκε σε παραβίαση δεδομένων και πρέπει να επαναφερθεί. Παρακαλώ δοκιμάστε έναν άλλο κωδικό πρόσβασης ή χρησιμοποιήστε τον σύνδεσμο \"Ξεχάσατε τον κωδικό πρόσβασης;\" για να τον επαναφέρετε.</string>
+    <string name="clerk_error_form_password_pwned__sign_in">Ο κωδικός πρόσβασής σας εντοπίστηκε σε διαρροή δεδομένων. Για να συνδεθείτε, επαναφέρετε τον κωδικό πρόσβασής σας.</string>
     <string name="clerk_error_form_password_size_in_bytes_exceeded">Ο κωδικός πρόσβασής σας έχει υπερβεί το μέγιστο αριθμό bytes που επιτρέπεται. Παρακαλούμε, συντομεύστε τον ή αφαιρέστε μερικούς ειδικούς χαρακτήρες.</string>
-    <string name="clerk_error_form_password_untrusted__sign_in">Για λόγους ασφαλείας, απαιτείται επαναφορά κωδικού πρόσβασης. Παρακαλώ χρησιμοποιήστε τον σύνδεσμο \"Ξεχάσατε τον κωδικό πρόσβασης;\" για να τον επαναφέρετε.</string>
+    <string name="clerk_error_form_password_untrusted__sign_in">Για την προστασία του λογαριασμού σας, συνδεθείτε με άλλη μέθοδο. Μετά τη σύνδεση θα χρειαστεί να επαναφέρετε τον κωδικό πρόσβασής σας.</string>
     <string name="clerk_error_form_password_validation_failed">Λανθασμένος κωδικός</string>
     <string name="clerk_error_form_username_invalid_character">Το όνομα χρήστη μπορεί να περιέχει μόνο αλφαριθμητικούς χαρακτήρες και κάτω παύλες.</string>
     <string name="clerk_error_form_username_needs_non_number_char">Το όνομα χρήστη πρέπει να περιέχει τουλάχιστον έναν μη αριθμητικό χαρακτήρα.</string>

@@ -341,7 +341,7 @@
     <string name="clerk_error_form_password_not_strong_enough">Tu contraseña no es lo suficientemente fuerte.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">La contraseña o la dirección de correo electrónico es incorrecta. Inténtalo de nuevo o usa otro método.</string>
     <string name="clerk_error_form_password_pwned">Tu contraseña ha sido comprometida en una violación de seguridad.</string>
-    <string name="clerk_error_form_password_pwned__sign_in">La contraseña ya está en uso en otro servicio.</string>
+    <string name="clerk_error_form_password_pwned__sign_in">Esta contraseña se ha encontrado en una filtración de datos y no se puede usar para iniciar sesión. Restablece tu contraseña.</string>
     <string name="clerk_error_form_password_size_in_bytes_exceeded">Tu contraseña ha excedido el número máximo de bytes permitidos, por favor acórtala o elimina algunos caracteres especiales.</string>
     <string name="clerk_error_form_password_untrusted__sign_in">Para proteger tu cuenta, inicia sesión con otro método. Después tendrás que restablecer tu contraseña.</string>
     <string name="clerk_error_form_password_validation_failed">La validación de la contraseña falló.</string>

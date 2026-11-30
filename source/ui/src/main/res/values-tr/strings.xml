@@ -341,7 +341,7 @@
     <string name="clerk_error_form_password_not_strong_enough">Şifreniz yeterince güçlü değil.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Şifre veya e-posta adresi yanlış. Tekrar deneyin veya başka bir yöntem kullanın.</string>
     <string name="clerk_error_form_password_pwned">Bu şifre bir veri ihlalinde tespit edildi ve kullanılamaz. Lütfen başka bir şifre deneyin.</string>
-    <string name="clerk_error_form_password_pwned__sign_in">Bu şifre bir veri ihlalinde tespit edildi ve oturum açmak için kullanılamaz. Lütfen başka bir şifre seçin.</string>
+    <string name="clerk_error_form_password_pwned__sign_in">Bu parola bir veri sızıntısında bulunduğu için oturum açarken kullanılamaz. Lütfen parolanızı sıfırlayın.</string>
     <string name="clerk_error_form_password_size_in_bytes_exceeded">Şifreniz izin verilen maksimum byte sayısını aştı, lütfen kısaltın veya bazı özel karakterleri çıkarın.</string>
     <string name="clerk_error_form_password_untrusted__sign_in">Hesabınızı korumak için başka bir yöntemle oturum açın. Ardından parolanızı sıfırlamanız gerekecek.</string>
     <string name="clerk_error_form_password_validation_failed">Şifre doğrulaması başarısız.</string>
