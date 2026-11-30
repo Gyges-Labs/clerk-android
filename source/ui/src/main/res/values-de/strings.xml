@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Der eingegebene Wert ist ungültig.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Ihr Passwort könnte kompromittiert sein. Melden Sie sich mit einer anderen Methode an und setzen Sie anschließend Ihr Passwort zurück.</string>
     <string name="clerk_error_form_password_incorrect">Das eingegebene Passwort ist falsch.</string>
-    <string name="clerk_error_form_password_length_too_short">Das Passwort ist zu kurz. Es muss mindestens 8 Zeichen lang sein.</string>
     <string name="clerk_error_form_password_matches_identifier">Ihr Passwort darf nicht Ihrer E-Mail-Adresse, Telefonnummer oder Ihrem Benutzernamen entsprechen.</string>
     <string name="clerk_error_form_password_not_strong_enough">Passwort nicht stark genug.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Passwort oder E-Mail-Adresse ist falsch. Versuchen Sie es erneut oder verwenden Sie eine andere Methode.</string>

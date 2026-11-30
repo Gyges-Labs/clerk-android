@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Valor inválido.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Sua senha pode ter sido comprometida. Entre com outro método e redefina a senha em seguida.</string>
     <string name="clerk_error_form_password_incorrect">Senha incorreta.</string>
-    <string name="clerk_error_form_password_length_too_short">Sua senha é muito curta. Por favor, tente novamente.</string>
     <string name="clerk_error_form_password_matches_identifier">A senha deve ser diferente do seu e-mail, número de telefone e nome de usuário.</string>
     <string name="clerk_error_form_password_not_strong_enough">Sua senha não é forte o suficiente.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">A senha ou o endereço de e-mail está incorreto. Tente novamente ou use outro método.</string>

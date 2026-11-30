@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Η τιμή δεν είναι αποδεκτή.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Ο κωδικός πρόσβασής σας ενδέχεται να έχει παραβιαστεί. Για την προστασία του λογαριασμού σας, παρακαλώ συνεχίστε με εναλλακτική μέθοδο σύνδεσης. Θα σας ζητηθεί να επαναφέρετε τον κωδικό πρόσβασής σας μετά τη σύνδεση.</string>
     <string name="clerk_error_form_password_incorrect">Ο κωδικός πρόσβασης δεν είναι σωστός.</string>
-    <string name="clerk_error_form_password_length_too_short">Ο κωδικός πρόσβασης είναι πολύ σύντομος. Χρησιμοποιήστε μεγαλύτερο κωδικό.</string>
     <string name="clerk_error_form_password_matches_identifier">Ο κωδικός πρόσβασης δεν μπορεί να είναι ίδιος με το email, τον αριθμό τηλεφώνου ή το όνομα χρήστη σας.</string>
     <string name="clerk_error_form_password_not_strong_enough">Ο κωδικός πρόσβασής σας δεν είναι αρκετά ισχυρός.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Ο κωδικός πρόσβασης ή η διεύθυνση email είναι λανθασμένη. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο.</string>

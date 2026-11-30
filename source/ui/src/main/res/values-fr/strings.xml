@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">La valeur fournie est invalide.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Votre mot de passe est peut-être compromis. Connectez-vous autrement, puis réinitialisez-le.</string>
     <string name="clerk_error_form_password_incorrect">Mot de passe incorrect</string>
-    <string name="clerk_error_form_password_length_too_short">Votre mot de passe est trop court.</string>
     <string name="clerk_error_form_password_matches_identifier">Votre mot de passe doit être différent de votre e-mail, de votre numéro de téléphone et de votre nom d’utilisateur.</string>
     <string name="clerk_error_form_password_not_strong_enough">Votre mot de passe n\'est pas assez fort.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Le mot de passe ou l\'adresse e-mail est incorrect. Réessayez ou utilisez une autre méthode.</string>

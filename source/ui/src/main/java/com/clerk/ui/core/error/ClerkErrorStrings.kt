@@ -175,7 +175,6 @@ private val ERROR_STRING_RES: Map<String, Int> =
       R.string.clerk_error_form_param_type_invalid__phone_number,
     "form_param_value_invalid" to R.string.clerk_error_form_param_value_invalid,
     "form_password_incorrect" to R.string.clerk_error_form_password_incorrect,
-    "form_password_length_too_short" to R.string.clerk_error_form_password_length_too_short,
     "form_password_matches_identifier" to R.string.clerk_error_form_password_matches_identifier,
     "form_password_not_strong_enough" to R.string.clerk_error_form_password_not_strong_enough,
     "form_password_or_identifier_incorrect" to

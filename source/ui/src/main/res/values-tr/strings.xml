@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Parametre değeri geçersiz.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Parolanız ele geçirilmiş olabilir. Başka bir yöntemle oturum açın, ardından parolanızı sıfırlayın.</string>
     <string name="clerk_error_form_password_incorrect">Şifre yanlış.</string>
-    <string name="clerk_error_form_password_length_too_short">Şifre çok kısa.</string>
     <string name="clerk_error_form_password_matches_identifier">Parolanız e-posta adresiniz, telefon numaranız veya kullanıcı adınızla aynı olamaz.</string>
     <string name="clerk_error_form_password_not_strong_enough">Şifreniz yeterince güçlü değil.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Şifre veya e-posta adresi yanlış. Tekrar deneyin veya başka bir yöntem kullanın.</string>

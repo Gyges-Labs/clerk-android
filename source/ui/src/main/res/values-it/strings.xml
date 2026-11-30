@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Valore non valido.</string>
     <string name="clerk_error_form_password_compromised__sign_in">La tua password potrebbe essere compromessa. Accedi con un altro metodo, poi reimpostala.</string>
     <string name="clerk_error_form_password_incorrect">Password errata.</string>
-    <string name="clerk_error_form_password_length_too_short">La password deve avere almeno 8 caratteri.</string>
     <string name="clerk_error_form_password_matches_identifier">La password non può coincidere con l’email, il numero di telefono o il nome utente.</string>
     <string name="clerk_error_form_password_not_strong_enough">La tua password non è abbastanza forte.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">La password o l\'indirizzo email è errato. Riprova o usa un altro metodo.</string>

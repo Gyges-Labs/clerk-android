@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Valoarea introdusă nu este validă.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Este posibil ca parola să fi fost compromisă. Autentifică-te prin altă metodă și apoi resetează parola.</string>
     <string name="clerk_error_form_password_incorrect">Parolă incorectă. Încearcă din nou.</string>
-    <string name="clerk_error_form_password_length_too_short">Parola este prea scurtă. Trebuie să aibă cel puțin 8 caractere.</string>
     <string name="clerk_error_form_password_matches_identifier">Parola trebuie să fie diferită de adresa de e-mail, numărul de telefon și numele de utilizator.</string>
     <string name="clerk_error_form_password_not_strong_enough">Parola ta nu este suficient de puternică.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Parola sau adresa de e-mail este incorectă. Încearcă din nou sau folosește o altă metodă.</string>

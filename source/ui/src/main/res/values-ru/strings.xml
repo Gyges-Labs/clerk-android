@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Недопустимое значение.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Возможно, ваш пароль скомпрометирован. Войдите другим способом и сбросьте пароль.</string>
     <string name="clerk_error_form_password_incorrect">Неверный пароль. Попробуйте ещё раз.</string>
-    <string name="clerk_error_form_password_length_too_short">Пароль слишком короткий. Используйте более длинный пароль.</string>
     <string name="clerk_error_form_password_matches_identifier">Пароль не должен совпадать с адресом электронной почты, номером телефона или именем пользователя.</string>
     <string name="clerk_error_form_password_not_strong_enough">Ваш пароль недостаточно надежный.</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Пароль или адрес электронной почты неверен. Попробуйте снова или используйте другой метод.</string>

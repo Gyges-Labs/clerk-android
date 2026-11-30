@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">Wprowadzona wartość jest nieprawidłowa. Popraw ją.</string>
     <string name="clerk_error_form_password_compromised__sign_in">Hasło mogło zostać przejęte. Zaloguj się w inny sposób, a następnie zresetuj hasło.</string>
     <string name="clerk_error_form_password_incorrect">Wprowadzone hasło jest nieprawidłowe. Spróbuj ponownie.</string>
-    <string name="clerk_error_form_password_length_too_short">Twoje hasło jest zbyt krótkie. Musi mieć co najmniej 8 znaków.</string>
     <string name="clerk_error_form_password_matches_identifier">Hasło nie może być takie samo jak adres e-mail, numer telefonu ani nazwa użytkownika.</string>
     <string name="clerk_error_form_password_not_strong_enough">Twoje hasło nie jest wystarczająco silne</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">Hasło lub adres e-mail jest nieprawidłowy. Spróbuj ponownie lub użyj innej metody.</string>

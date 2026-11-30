@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">القيمة التي أدخلتها غير صالحة.</string>
     <string name="clerk_error_form_password_compromised__sign_in">ربما تعرضت كلمة مرورك للاختراق. سجّل الدخول بطريقة أخرى ثم أعد تعيين كلمة المرور.</string>
     <string name="clerk_error_form_password_incorrect">كلمة المرور غير صحيحة. حاول مجددًا.</string>
-    <string name="clerk_error_form_password_length_too_short">كلمة المرور قصيرة جدًا. استخدم كلمة مرور أطول.</string>
     <string name="clerk_error_form_password_matches_identifier">يجب أن تختلف كلمة المرور عن عنوان بريدك الإلكتروني ورقم هاتفك واسم المستخدم.</string>
     <string name="clerk_error_form_password_not_strong_enough">كلمة المرور ليست قوية</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">كلمة المرور أو عنوان البريد الإلكتروني غير صحيح. حاول مرة أخرى أو استخدم طريقة أخرى.</string>

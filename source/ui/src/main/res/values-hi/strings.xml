@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">दर्ज किया गया मान अमान्य है। कृपया इसे सही करें।</string>
     <string name="clerk_error_form_password_compromised__sign_in">हो सकता है कि आपका पासवर्ड लीक हो गया हो। किसी दूसरे तरीके से साइन इन करें और फिर पासवर्ड रीसेट करें।</string>
     <string name="clerk_error_form_password_incorrect">आपके द्वारा दर्ज किया गया पासवर्ड गलत है। कृपया पुनः प्रयास करें।</string>
-    <string name="clerk_error_form_password_length_too_short">आपका पासवर्ड बहुत छोटा है। इसमें कम से कम 8 अक्षर होने चाहिए।</string>
     <string name="clerk_error_form_password_matches_identifier">आपका पासवर्ड आपके ईमेल पते, फ़ोन नंबर या उपयोगकर्ता नाम के समान नहीं हो सकता।</string>
     <string name="clerk_error_form_password_not_strong_enough">आपका पासवर्ड पर्याप्त मजबूत नहीं है।</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">पासवर्ड या ईमेल पता गलत है। कृपया पुनः प्रयास करें या किसी अन्य विधि का उपयोग करें।</string>

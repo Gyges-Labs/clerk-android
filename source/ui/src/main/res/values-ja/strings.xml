@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">入力された値が無効です。修正してください。</string>
     <string name="clerk_error_form_password_compromised__sign_in">このパスワードは侵害された可能性があります。アカウントを保護するため、別のサインイン方法を使用してください。サインイン後にパスワードのリセットが必要になります。</string>
     <string name="clerk_error_form_password_incorrect">入力されたパスワードが正しくありません。もう一度お試しください。</string>
-    <string name="clerk_error_form_password_length_too_short">パスワードが短すぎます。8文字以上である必要があります。</string>
     <string name="clerk_error_form_password_matches_identifier">パスワードにメールアドレス、電話番号、ユーザー名と同じものは使用できません。アカウントを保護するため、別のパスワードを使用してください。</string>
     <string name="clerk_error_form_password_not_strong_enough">パスワードの強度が不十分です。</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">パスワードまたはメールアドレスが正しくありません。もう一度お試しいただくか、別の方法をご利用ください。</string>

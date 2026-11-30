@@ -95,7 +95,7 @@ class ClerkErrorStringsTest {
         .filter { it.name.startsWith("clerk_error_") }
         .associate { it.name.removePrefix("clerk_error_") to it.getInt(null) }
 
-    assertTrue(declared.size >= 74, "expected the generated table, found ${declared.size} entries")
+    assertTrue(declared.size >= 73, "expected the generated table, found ${declared.size} entries")
     declared.forEach { (code, id) ->
       val apiCode = code.substringBefore("__")
       val variant = code.substringAfter("__", "")

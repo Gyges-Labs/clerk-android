@@ -336,7 +336,6 @@
     <string name="clerk_error_form_param_value_invalid">输入的值无效。</string>
     <string name="clerk_error_form_password_compromised__sign_in">你的密码可能已泄露。请使用其他方式登录，然后重置密码。</string>
     <string name="clerk_error_form_password_incorrect">密码不正确，请重试。</string>
-    <string name="clerk_error_form_password_length_too_short">密码太短，请使用更长的密码。</string>
     <string name="clerk_error_form_password_matches_identifier">密码不能与电子邮箱、电话号码或用户名相同。</string>
     <string name="clerk_error_form_password_not_strong_enough">您的密码强度不够。</string>
     <string name="clerk_error_form_password_or_identifier_incorrect">密码或电子邮件地址不正确。请重试或使用其他方法。</string>
