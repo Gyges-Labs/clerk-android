@@ -243,6 +243,7 @@ internal fun AuthStartViewImpl(
       }
       is AuthStartViewModel.AuthState.OAuthState.SignUpSuccess -> {
         authState.setToStepForStatus(s.signUp, onAuthComplete = onAuthComplete)
+        authStartViewModel.resetState()
       }
       is AuthStartViewModel.AuthState.Error -> {
         snackbarHostState.showSnackbar(errorMessage)
