@@ -34,7 +34,7 @@ import com.clerk.ui.theme.linkTextStyle
  * @param textColor The color of the text. Defaults to the primary color from [ClerkMaterialTheme].
  * @param textStyle The style of the text. Defaults to `titleSmall` typography from
  *   [ClerkMaterialTheme]. [ClerkUiStyle.linkDecoration] is applied on top of whichever style is
- *   used, so a caller that passes its own style still gets the host's link decoration.
+ *   used, so a caller that passes its own style still gets the app's link decoration.
  * @param onClick Lambda to be invoked when the button is clicked.
  */
 @Composable

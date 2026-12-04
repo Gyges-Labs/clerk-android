@@ -12,11 +12,11 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 
 /**
- * Presentation knobs an embedding app can set for the prebuilt UI, beyond what
+ * Presentation options an app can set for the prebuilt UI, beyond what
  * [com.clerk.api.ui.ClerkTheme] already covers.
  *
- * The defaults use the fork's appearance, including its themed input surfaces and footer spacing.
- * Provide a style around the SDK view to override individual values.
+ * The defaults keep the SDK's existing appearance. Provide a style around the SDK view to override
+ * individual values.
  *
  * ```
  * CompositionLocalProvider(LocalClerkUiStyle provides ClerkUiStyle(buttonRadius = 24.dp)) {
@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.Dp
  *
  * @property buttonRadius Corner radius for buttons only; `null` uses
  *   [com.clerk.api.ui.ClerkDesign.borderRadius]. Buttons and input fields share one radius
- *   otherwise, so this is what lets a host draw a pill-shaped call to action while its text fields
+ *   otherwise, so this is what lets an app draw a pill-shaped call to action while its text fields
  *   keep the theme's radius.
  * @property showContinueIcon Whether the "Continue" buttons of the auth flow show their trailing
  *   triangle icon. `false` leaves the label centred on its own.
@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.Dp
  *   22sp/28sp medium-weight title.
  * @property linkDecoration Decoration applied to link-style text buttons; `null` leaves them
  *   undecorated. This reaches a text button's own `textStyle` argument too, so a caller that passes
- *   a style still gets the host's decoration.
+ *   a style still gets the app's decoration.
  * @property contentPadding Horizontal content padding of the auth scaffold; `null` uses the SDK's
  *   current 18dp.
  */
@@ -52,7 +52,8 @@ public data class ClerkUiStyle(
  *
  * The SDK never provides this local itself -- it re-enters its own theme per component, which
  * re-provides only the theme's locals -- so a value provided outside a Clerk view reaches every
- * component inside it. The default is the fork's appearance without host overrides.
+ * component inside it. The default, [ClerkUiStyle] with no overrides, keeps the SDK's existing
+ * appearance.
  */
 @SuppressLint("ComposeCompositionLocalUsage")
 public val LocalClerkUiStyle: ProvidableCompositionLocal<ClerkUiStyle> = staticCompositionLocalOf {
@@ -60,7 +61,7 @@ public val LocalClerkUiStyle: ProvidableCompositionLocal<ClerkUiStyle> = staticC
 }
 
 /**
- * The shape buttons are drawn with: [ClerkUiStyle.buttonRadius] when the host set one, otherwise
+ * The shape buttons are drawn with: [ClerkUiStyle.buttonRadius] when the app set one, otherwise
  * [ClerkMaterialTheme.shape], which every other surface shares.
  */
 internal val clerkButtonShape: Shape
@@ -71,7 +72,7 @@ internal val clerkButtonShape: Shape
 
 /**
  * The text style a link-style text button draws with: [base] carrying [ClerkUiStyle.linkDecoration]
- * when the host set one, and [base] untouched when it did not.
+ * when the app set one, and [base] untouched when it did not.
  */
 @Composable
 internal fun linkTextStyle(base: TextStyle): TextStyle =

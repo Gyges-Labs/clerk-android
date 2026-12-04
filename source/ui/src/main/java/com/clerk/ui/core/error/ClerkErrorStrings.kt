@@ -42,9 +42,9 @@ private const val NETWORK_ERROR_CODE = "network_error"
  * `NetworkConnectivityMonitor` is `internal` to `:source:api`, so this module cannot re-evaluate
  * the connectivity check that [errorMessage] performs. Recognising its result instead keeps one
  * source of truth: [errorMessage] produces this string when, and only when, the failure is an
- * [IOException] raised while the monitor reports the device offline. Should upstream reword it, the
- * code is simply not recognised and the SDK's own message is shown — the behaviour that predates
- * this mapping.
+ * [IOException] raised while the monitor reports the device offline. If `:source:api` rewords it,
+ * the code is simply not recognised and the SDK's own message is shown — the behaviour that
+ * predates this mapping.
  */
 private const val OFFLINE_MESSAGE =
   "No internet connection detected. Please check your network connection and try again."
@@ -137,7 +137,7 @@ private val PASSWORD_SIGN_IN_RES =
     "form_password_untrusted" to R.string.clerk_error_form_password_untrusted__sign_in,
   )
 
-// BEGIN generated error-code table -- see scratchpad/gen-clerk-errors.py
+// BEGIN error-code table
 private val ERROR_STRING_RES: Map<String, Int> =
   mapOf(
     "action_blocked" to R.string.clerk_error_action_blocked,
@@ -230,4 +230,4 @@ private val ERROR_STRING_RES: Map<String, Int> =
     "web3_solana_signature_generation_failed" to
       R.string.clerk_error_web3_solana_signature_generation_failed,
   )
-// END generated error-code table
+// END error-code table
