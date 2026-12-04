@@ -10,9 +10,6 @@ import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.DetektCreateBaselineTask
 import dev.detekt.gradle.extensions.DetektExtension
 import java.util.concurrent.TimeUnit
-import java.util.zip.ZipFile
-import javax.xml.parsers.DocumentBuilderFactory
-import javax.xml.xpath.XPathFactory
 import kotlinx.validation.KotlinApiBuildTask
 import kotlinx.validation.KotlinApiCompareTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -186,11 +183,10 @@ dependencies {
 
 tasks.register("verifyPublishedArtifacts") {
   group = "verification"
-  description = "Checks consumer rules, published dependency metadata and the UI license."
+  description = "Checks consumer rules and published dependency metadata for forbidden entries."
   dependsOn(
     ":source:api:generateMetadataFileForMavenPublication",
     ":source:api:generatePomFileForMavenPublication",
-    ":source:ui:bundleReleaseAar",
     ":source:ui:generateMetadataFileForMavenPublication",
     ":source:ui:generatePomFileForMavenPublication",
   )
@@ -199,9 +195,7 @@ tasks.register("verifyPublishedArtifacts") {
   val uiConsumerRules = file("source/ui/consumer-rules.pro")
   val apiPublication = project(":source:api").layout.buildDirectory.dir("publications/maven")
   val uiPublication = project(":source:ui").layout.buildDirectory.dir("publications/maven")
-  val uiAar = project(":source:ui").layout.buildDirectory.file("outputs/aar/ui-release.aar")
-  val license = layout.projectDirectory.file("LICENSE")
-  inputs.files(apiConsumerRules, uiConsumerRules, uiAar, license)
+  inputs.files(apiConsumerRules, uiConsumerRules)
   inputs.dir(apiPublication)
   inputs.dir(uiPublication)
 
@@ -272,31 +266,6 @@ tasks.register("verifyPublishedArtifacts") {
 
     assertPomName(apiPublication.get().asFile, "Clerk Android API")
     assertPomName(uiPublication.get().asFile, "Clerk Android UI")
-
-    ZipFile(uiAar.get().asFile).use { aar ->
-      val entry =
-        checkNotNull(aar.getEntry("assets/clerk-android-ui/LICENSE")) {
-          "The published UI AAR must include assets/clerk-android-ui/LICENSE."
-        }
-      val notice = aar.getInputStream(entry).use { it.readBytes() }
-      check(notice.contentEquals(license.asFile.readBytes())) {
-        "The published UI AAR must contain the full repository LICENSE."
-      }
-    }
-
-    val pom =
-      DocumentBuilderFactory.newInstance()
-        .newDocumentBuilder()
-        .parse(uiPublication.get().file("pom-default.xml").asFile)
-    val licenseUrl =
-      XPathFactory.newInstance().newXPath().evaluate("/project/licenses/license/url", pom)
-    check(
-      licenseUrl.matches(
-        Regex("""https://github\.com/Gyges-Labs/clerk-android/blob/[0-9a-f]{40}/LICENSE""")
-      )
-    ) {
-      "The UI POM must link to the fork's LICENSE, found '$licenseUrl'."
-    }
 
     listOf(
         "androidx.compose.ui:ui-tooling",

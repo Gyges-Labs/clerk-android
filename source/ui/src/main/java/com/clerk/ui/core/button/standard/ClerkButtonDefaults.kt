@@ -15,7 +15,7 @@ public object ClerkButtonDefaults {
 
   /**
    * The trailing icon an auth flow "Continue" button carries: the SDK's triangle, or `null` when
-   * the host turned it off with [ClerkUiStyle.showContinueIcon].
+   * the app turned it off with [ClerkUiStyle.showContinueIcon].
    */
   internal val continueTrailingIcon: Int?
     @DrawableRes

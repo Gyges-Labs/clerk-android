@@ -64,7 +64,7 @@ class AuthViewStyleRenderTest {
   }
 
   @Test
-  fun hostOverridesChangeTheRenderedAuthView() {
+  fun appOverridesChangeTheRenderedAuthView() {
     render(
       ClerkUiStyle(
         authTitleStyle = TextStyle(fontSize = 30.sp),

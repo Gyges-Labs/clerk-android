@@ -18,10 +18,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * The host provides [LocalClerkUiStyle] once, outside a Clerk view, but every SDK component
+ * The app provides [LocalClerkUiStyle] once, outside a Clerk view, but every SDK component
  * re-enters [ClerkMaterialTheme] on its own. These tests pin the assumption that makes the knobs
  * work: re-entering the SDK theme re-provides the theme's own locals and leaves this one alone, so
- * the host's value still reaches the leaf that reads it.
+ * the app's value still reaches the leaf that reads it.
  */
 @RunWith(RobolectricTestRunner::class)
 class ClerkUiStyleCompositionTest {
@@ -29,7 +29,7 @@ class ClerkUiStyleCompositionTest {
   @get:Rule val composeTestRule = createComposeRule()
 
   @Test
-  fun hostStyleSurvivesTheSdkThemeReentry() {
+  fun appStyleSurvivesTheSdkThemeReentry() {
     val provided =
       ClerkUiStyle(
         buttonRadius = 24.dp,
@@ -50,7 +50,7 @@ class ClerkUiStyleCompositionTest {
   }
 
   @Test
-  fun withoutAHostTheStyleIsTheSdkDefault() {
+  fun withoutAnAppStyleTheStyleIsTheSdkDefault() {
     var seen: ClerkUiStyle? = null
 
     composeTestRule.setContent { ClerkMaterialTheme { seen = LocalClerkUiStyle.current } }
@@ -113,7 +113,7 @@ class ClerkUiStyleCompositionTest {
   }
 
   @Test
-  fun clerkTextButtonComposesUnderAHostProvidedStyle() {
+  fun clerkTextButtonComposesUnderAnAppProvidedStyle() {
     composeTestRule.setContent {
       CompositionLocalProvider(
         LocalClerkUiStyle provides
