@@ -4,6 +4,7 @@ internal object E2ETags {
   object Auth {
     const val SIGN_IN = "e2e.auth.signIn"
     const val SIGN_IN_FULL_SCREEN = "e2e.auth.signInFullScreen"
+    const val SIGN_IN_PREFERRING_EMAIL_CODE = "e2e.auth.signInPreferringEmailCode"
     const val SIGNED_IN = "e2e.auth.signedIn"
     const val SIGNED_OUT = "e2e.auth.signedOut"
     const val SIGN_OUT = "e2e.auth.signOut"
@@ -22,6 +23,13 @@ internal object E2ETags {
   object Home {
     const val CUSTOM_SIGN_IN = "e2e.home.customSignIn"
     const val RESET_PASSWORD_REVERIFICATION = "e2e.home.resetPasswordReverification"
+    const val NATIVE_TO_WEB = "e2e.home.nativeToWeb"
+  }
+
+  object NativeToWeb {
+    const val WEB_USER_ID = "e2e.nativeToWeb.webUserId"
+    const val ERROR = "e2e.nativeToWeb.error"
+    const val DONE = "e2e.nativeToWeb.done"
   }
 
   object ResetPasswordReverification {
